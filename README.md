@@ -14,7 +14,6 @@ Formación Continua: Especialización en desarrollo profesional a través de Ope
 ## Proyectos (por hacer)
 
 ## Contacto
-LinkedIn: linkedin.com/in/yassin-farkhani-b71490250
 
 GitHub: https://github.com/ysssssn
 
