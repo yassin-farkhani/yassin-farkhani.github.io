@@ -1,20 +1,29 @@
-## Sobre mí
+# ysssssn.github.io
 
-Estudiante de Ingeniería Informática en la Universidad de Huelva. Enfocado en la transición de la teoría académica hacia el desarrollo de software de alto rendimiento y arquitecturas escalables.
+Código fuente de mi portfolio personal, publicado con GitHub Pages.
 
-Actualmente finalizo mi grado mientras ejecuto un plan de especialización técnica mediante la beca de OpenWebinars. Mi objetivo es aplicar principios de ingeniería rigurosos para resolver problemas complejos, con especial interés en sistemas de bajo nivel y desarrollo de backend.
+**Web:** [ysssssn.github.io](https://ysssssn.github.io)
 
-## Habilidades técnicas
-Lenguajes de programación: C++, Java, Python.
+## Sobre la web
 
-Herramientas y Metodologías: Git, GitHub, Estructuras de Datos Avanzadas, Programación Orientada a Objetos (POO).
+Portfolio con estética de terminal en el que presento quién soy, mis proyectos y las tecnologías con las que trabajo.
 
-Formación Continua: Especialización en desarrollo profesional a través de OpenWebinars.
+- HTML, CSS y JavaScript sin frameworks ni dependencias, en un único archivo.
+- Diseño adaptado a móvil.
+- Respeta la preferencia del sistema de reducir animaciones.
 
-## Proyectos (por hacer)
+## Estructura
+
+```
+index.html   → la web completa (estructura, estilos y script)
+.nojekyll    → indica a GitHub Pages que sirva los archivos tal cual
+README.md    → este archivo
+```
+
+## Verla en local
+
+No necesita instalación: basta con abrir `index.html` en el navegador.
 
 ## Contacto
 
-GitHub: https://github.com/ysssssn
-
-Email: ysssn@outlook.com
+[GitHub](https://github.com/ysssssn) · [LinkedIn](https://www.linkedin.com/in/yassin-farkhani/)
