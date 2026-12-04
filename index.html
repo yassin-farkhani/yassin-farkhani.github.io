@@ -152,7 +152,27 @@
   .section-head .prompt { display: block; margin-bottom: .3rem; }
 
   /* Tarjetas de proyecto con barra de ventana */
-  .projects { display: grid; gap: 2rem; grid-template-columns: repeat(3, 1fr); }
+  .section-head.with-ctrl { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .scroll-ctrl { display: none; gap: .6rem; margin-bottom: .9rem; }
+  .scroll-ctrl.show { display: flex; }
+  .scroll-ctrl .btn { min-width: 0; width: 2.6rem; padding: .35rem 0; }
+
+  /* Fila de proyectos con desplazamiento horizontal */
+  .projects {
+    display: flex; gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 12px 6px 22px;
+    margin: -12px -6px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+  }
+  .projects::-webkit-scrollbar { height: 8px; }
+  .projects::-webkit-scrollbar-track { background: var(--panel); border: 1px solid var(--border); }
+  .projects::-webkit-scrollbar-thumb { background: var(--accent); }
+  /* En escritorio caben el TFG y dos proyectos; el resto queda a la derecha para deslizar */
+  .projects > * { flex: 0 0 max(300px, calc((100% - 4rem) * .28)); scroll-snap-align: start; }
+
   .card {
     display: flex; flex-direction: column;
     background: var(--panel);
@@ -184,6 +204,71 @@
   .tag::before { content: "#"; color: var(--accent); }
   code { color: var(--heading); }
 
+  /* Proyecto TFG: más grande y con marco dorado */
+  .projects > .featured { flex-basis: max(460px, calc((100% - 4rem) * .44)); }
+  .featured {
+    --gold: #d9b45a;
+    display: flex;
+    padding: 3px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #a8791f, #f3d98b 25%, #b8892d 45%, #f7e3a1 65%, #a8791f 85%, #e9c873);
+    background-size: 300% 300%;
+    box-shadow: 0 0 12px rgba(217,180,90,.28);
+    animation: gold-shift 8s ease-in-out infinite;
+  }
+  @keyframes gold-shift { 50% { background-position: 100% 50%; } }
+  .featured .card { flex: 1; border: none; border-radius: 13px; }
+  .featured .card:hover { transform: none; }
+  .featured .titlebar { background: linear-gradient(90deg, #3a3423, var(--graphite)); }
+  .featured .star { margin-left: auto; color: var(--gold); letter-spacing: .1em; font-size: .75rem; }
+  .featured .card-body { padding: 1.6rem 1.8rem 1.8rem; }
+  .featured h3 { font-size: 1.6rem; text-shadow: 0 0 8px rgba(217,180,90,.45), 0 0 22px rgba(217,180,90,.2); }
+  .featured .badge { color: var(--gold); }
+  .featured .tag::before { color: var(--gold); }
+  .featured .btn { border-color: var(--gold); }
+  .featured .btn:hover, .featured .btn:focus-visible { background: var(--gold); box-shadow: 0 0 10px rgba(217,180,90,.5); }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: stretch;
+    gap: 1rem; margin-bottom: .8rem;
+  }
+  .card-top .badge { margin-bottom: 0; }
+
+  /* Señal de "en progreso": misma altura que título + etiqueta,
+     y borde derecho alineado con "★ TFG" de la barra superior */
+  .maint {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column;
+    margin-right: calc(1rem - 1.8rem);
+    border: 1px solid var(--gold);
+    background: rgba(217,180,90,.05);
+    font-size: .64rem; line-height: 1.2; letter-spacing: .06em;
+    color: var(--gold); text-align: center;
+  }
+  .maint::before, .maint::after {
+    content: ""; display: block; height: 5px; flex: 0 0 auto;
+    background: repeating-linear-gradient(-45deg, var(--gold) 0 6px, var(--ink-black) 6px 12px);
+    background-size: 17px 5px;
+    animation: tape 1.2s linear infinite;
+  }
+  @keyframes tape { to { background-position: 17px 0; } }
+  .maint-body {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: .25rem .55rem;
+  }
+  .maint .warn { font-size: .8rem; line-height: 1; margin-bottom: .15rem; animation: blink 1.4s steps(1) infinite; }
+  .maint .bar {
+    position: relative; overflow: hidden;
+    width: 100%; height: 4px; margin-top: .3rem;
+    border: 1px solid rgba(217,180,90,.6);
+  }
+  .maint .bar i {
+    position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
+    background: var(--gold);
+    animation: progress 1.8s ease-in-out infinite;
+  }
+  @keyframes progress { to { left: 100%; } }
+
   /* Stack */
   .stack { display: grid; gap: 2rem; grid-template-columns: repeat(4, 1fr); }
   .stack .panel h3 { color: var(--accent); font-size: .95rem; margin-bottom: .8rem; letter-spacing: .08em; }
@@ -204,8 +289,8 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
-    .grid, .projects { grid-template-columns: 1fr 1fr; }
-    .grid > :last-child, .projects > :last-child { grid-column: 1 / -1; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .grid > :last-child { grid-column: 1 / -1; }
     .stack { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 680px) {
@@ -213,7 +298,11 @@
     nav { justify-content: center; gap: .5rem; }
     .btn { min-width: 0; }
     main { padding: 0 1.1rem 3rem; }
-    .grid, .projects, .stack { grid-template-columns: 1fr; }
+    .grid, .stack { grid-template-columns: 1fr; }
+    .projects > * { flex-basis: 82vw; }
+    .projects > .featured { flex-basis: 88vw; }
+    .featured .card-body { padding: 1.4rem 1.3rem 1.6rem; }
+    .maint { margin-right: calc(1rem - 1.3rem); }
     .hero { padding: 3rem 0 2.5rem; }
     h1 { letter-spacing: .06em; }
   }
@@ -286,21 +375,45 @@
 
   <!-- Proyectos -->
   <section class="block" id="proyectos">
-    <div class="section-head">
-      <span class="prompt">yassin@huelva:<span class="path">~</span>$ ls ~/proyectos</span>
-      <h2 class="section-title">Proyectos</h2>
+    <div class="section-head with-ctrl">
+      <div>
+        <span class="prompt">yassin@huelva:<span class="path">~</span>$ ls ~/proyectos</span>
+        <h2 class="section-title">Proyectos</h2>
+      </div>
+      <div class="scroll-ctrl" id="scrollCtrl">
+        <button class="btn" type="button" data-dir="-1" aria-label="Proyectos anteriores">&lt;</button>
+        <button class="btn" type="button" data-dir="1" aria-label="Más proyectos">&gt;</button>
+      </div>
     </div>
-    <div class="projects">
-      <article class="card">
-        <div class="titlebar"><i></i><i></i><i></i><span>~/proyectos/linuxguard</span></div>
-        <div class="card-body">
-          <h3>LinuxGuard</h3>
-          <div class="badge">[ TFG · en desarrollo ]</div>
-          <p>Monitorización en tiempo real de procesos en Linux que detecta actividad anómala y genera alertas estructuradas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
-          <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">LinuxAudit</span><span class="tag">ptrace</span></div>
-          <a class="btn" href="https://github.com/ysssssn/linuxguard" target="_blank" rel="noopener">Ver código →</a>
-        </div>
-      </article>
+
+    <!-- Fila de proyectos. El TFG va siempre el primero.
+         Para añadir un proyecto nuevo, copia un bloque <article class="card"> completo
+         y pégalo al final de esta lista. Si no caben, la fila se desliza en horizontal. -->
+    <div class="projects" id="projects">
+      <!-- TFG: siempre el primero -->
+      <div class="featured">
+        <article class="card">
+          <div class="titlebar"><i></i><i></i><i></i><span>~/proyectos/linuxguard</span><b class="star">★ TFG</b></div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <h3>LinuxGuard</h3>
+                <div class="badge"><span class="nw">[ Trabajo Fin de Grado ·</span> <span class="nw">en desarrollo ]</span></div>
+              </div>
+              <div class="maint" role="img" aria-label="En progreso">
+                <div class="maint-body">
+                  <span class="warn">⚠</span>
+                  <span class="nw">EN PROGRESO</span>
+                  <div class="bar"><i></i></div>
+                </div>
+              </div>
+            </div>
+            <p>Sistema de detección de intrusiones para Linux, desarrollado desde cero. Monitoriza procesos en tiempo real, detecta actividad maliciosa y genera alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">LinuxAudit</span><span class="tag">ptrace</span><span class="tag">MITRE-ATT&amp;CK</span></div>
+            <a class="btn" href="https://github.com/ysssssn/linuxguard" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
+      </div>
 
       <article class="card">
         <div class="titlebar"><i></i><i></i><i></i><span>~/proyectos/custom-malloc</span></div>
@@ -372,6 +485,21 @@
       el.textContent = text.slice(0, ++i);
       if (i < text.length) setTimeout(type, 110 + Math.random() * 90);
     }, 500);
+  })();
+
+  // Flechas para desplazar la fila de proyectos (solo aparecen si no caben todos)
+  (function () {
+    const row = document.getElementById('projects');
+    const ctrl = document.getElementById('scrollCtrl');
+    if (!row || !ctrl) return;
+    const update = () => ctrl.classList.toggle('show', row.scrollWidth > row.clientWidth + 4);
+    ctrl.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.8, behavior: 'smooth' });
+    });
+    window.addEventListener('resize', update);
+    update();
   })();
 </script>
 </body>
