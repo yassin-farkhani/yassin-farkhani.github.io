@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yassin Farkhani · Portfolio</title>
-<meta name="description" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
+<meta name="description" id="metaDesc" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
 <style>
@@ -81,6 +81,20 @@
     background: var(--accent); color: var(--ink-black);
     box-shadow: var(--glow); outline: none;
   }
+
+  /* Botón de idioma con bandera pixelada */
+  .lang-btn {
+    min-width: 0; padding: .3rem .45rem;
+    position: relative; overflow: hidden;
+  }
+  .lang-btn .flag { display: block; height: 20px; width: auto; filter: saturate(.9); }
+  .lang-btn::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(5,16,20,.22) 0 1px, transparent 1px 3px);
+  }
+  .lang-btn:hover, .lang-btn:focus-visible { background: transparent; }
+  .lang-btn:hover .flag, .lang-btn:focus-visible .flag { filter: saturate(1.1) brightness(1.1); }
+  html[lang="es"] .flag-es, html[lang="en"] .flag-en { display: none; }
 
   main { max-width: 1240px; margin: 0 auto; padding: 0 2rem 4rem; }
 
@@ -295,8 +309,11 @@
   }
   @media (max-width: 680px) {
     header { flex-direction: column; padding: .8rem 1rem; }
-    nav { justify-content: center; gap: .5rem; }
+    nav { justify-content: center; gap: .4rem; flex-wrap: nowrap; }
     .btn { min-width: 0; }
+    nav .btn { padding: .4rem .5rem; font-size: .76rem; letter-spacing: .02em; }
+    nav .lang-btn { padding: .3rem .4rem; }
+    .lang-btn .flag { height: 17px; }
     main { padding: 0 1.1rem 3rem; }
     .grid, .stack { grid-template-columns: 1fr; }
     .projects > * { flex-basis: 82vw; }
@@ -317,10 +334,15 @@
 <header>
   <a class="logo" href="#inicio">&gt;_ yassin<span>.dev</span></a>
   <nav>
-    <a class="btn" href="#inicio">Inicio</a>
-    <a class="btn" href="#proyectos">Proyectos</a>
+    <a class="btn" href="#inicio" data-i18n="nav.home">Inicio</a>
+    <a class="btn" href="#proyectos" data-i18n="nav.projects">Proyectos</a>
     <a class="btn" href="#stack">Stack</a>
-    <a class="btn" href="#contacto">Contacto</a>
+    <a class="btn" href="#contacto" data-i18n="nav.contact">Contacto</a>
+    <!-- Cambio de idioma: muestra la bandera del idioma al que se cambia -->
+    <button class="btn lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="Switch to English">
+      <svg class="flag flag-en" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#cddddd"/><rect x="1" y="0" width="3" height="1" fill="#b5434f"/><rect x="4" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="0" width="1" height="1" fill="#cddddd"/><rect x="11" y="0" width="2" height="1" fill="#b5434f"/><rect x="13" y="0" width="1" height="1" fill="#cddddd"/><rect x="14" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="0" width="3" height="1" fill="#b5434f"/><rect x="23" y="0" width="1" height="1" fill="#cddddd"/><rect x="0" y="1" width="3" height="1" fill="#cddddd"/><rect x="3" y="1" width="3" height="1" fill="#b5434f"/><rect x="6" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="1" width="1" height="1" fill="#cddddd"/><rect x="11" y="1" width="2" height="1" fill="#b5434f"/><rect x="13" y="1" width="1" height="1" fill="#cddddd"/><rect x="14" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="1" width="3" height="1" fill="#b5434f"/><rect x="21" y="1" width="3" height="1" fill="#cddddd"/><rect x="0" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="2" width="3" height="1" fill="#cddddd"/><rect x="5" y="2" width="3" height="1" fill="#b5434f"/><rect x="8" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="2" width="1" height="1" fill="#cddddd"/><rect x="11" y="2" width="2" height="1" fill="#b5434f"/><rect x="13" y="2" width="1" height="1" fill="#cddddd"/><rect x="14" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="2" width="3" height="1" fill="#b5434f"/><rect x="19" y="2" width="3" height="1" fill="#cddddd"/><rect x="22" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="3" width="3" height="1" fill="#cddddd"/><rect x="7" y="3" width="3" height="1" fill="#b5434f"/><rect x="10" y="3" width="1" height="1" fill="#cddddd"/><rect x="11" y="3" width="2" height="1" fill="#b5434f"/><rect x="13" y="3" width="1" height="1" fill="#cddddd"/><rect x="14" y="3" width="3" height="1" fill="#b5434f"/><rect x="17" y="3" width="3" height="1" fill="#cddddd"/><rect x="20" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="4" width="11" height="1" fill="#cddddd"/><rect x="11" y="4" width="2" height="1" fill="#b5434f"/><rect x="13" y="4" width="11" height="1" fill="#cddddd"/><rect x="0" y="5" width="24" height="1" fill="#b5434f"/><rect x="0" y="6" width="24" height="1" fill="#b5434f"/><rect x="0" y="7" width="11" height="1" fill="#cddddd"/><rect x="11" y="7" width="2" height="1" fill="#b5434f"/><rect x="13" y="7" width="11" height="1" fill="#cddddd"/><rect x="0" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="8" width="3" height="1" fill="#cddddd"/><rect x="7" y="8" width="3" height="1" fill="#b5434f"/><rect x="10" y="8" width="1" height="1" fill="#cddddd"/><rect x="11" y="8" width="2" height="1" fill="#b5434f"/><rect x="13" y="8" width="1" height="1" fill="#cddddd"/><rect x="14" y="8" width="3" height="1" fill="#b5434f"/><rect x="17" y="8" width="3" height="1" fill="#cddddd"/><rect x="20" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="9" width="3" height="1" fill="#cddddd"/><rect x="5" y="9" width="3" height="1" fill="#b5434f"/><rect x="8" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="9" width="1" height="1" fill="#cddddd"/><rect x="11" y="9" width="2" height="1" fill="#b5434f"/><rect x="13" y="9" width="1" height="1" fill="#cddddd"/><rect x="14" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="9" width="3" height="1" fill="#b5434f"/><rect x="19" y="9" width="3" height="1" fill="#cddddd"/><rect x="22" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="10" width="3" height="1" fill="#cddddd"/><rect x="3" y="10" width="3" height="1" fill="#b5434f"/><rect x="6" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="10" width="1" height="1" fill="#cddddd"/><rect x="11" y="10" width="2" height="1" fill="#b5434f"/><rect x="13" y="10" width="1" height="1" fill="#cddddd"/><rect x="14" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="10" width="3" height="1" fill="#b5434f"/><rect x="21" y="10" width="3" height="1" fill="#cddddd"/><rect x="0" y="11" width="1" height="1" fill="#cddddd"/><rect x="1" y="11" width="3" height="1" fill="#b5434f"/><rect x="4" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="11" width="1" height="1" fill="#cddddd"/><rect x="11" y="11" width="2" height="1" fill="#b5434f"/><rect x="13" y="11" width="1" height="1" fill="#cddddd"/><rect x="14" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="11" width="3" height="1" fill="#b5434f"/><rect x="23" y="11" width="1" height="1" fill="#cddddd"/></svg>
+      <svg class="flag flag-es" viewBox="0 0 18 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="18" height="1" fill="#a8343a"/><rect x="0" y="1" width="18" height="1" fill="#a8343a"/><rect x="0" y="2" width="18" height="1" fill="#a8343a"/><rect x="0" y="3" width="18" height="1" fill="#d9b45a"/><rect x="0" y="4" width="18" height="1" fill="#d9b45a"/><rect x="0" y="5" width="18" height="1" fill="#d9b45a"/><rect x="0" y="6" width="18" height="1" fill="#d9b45a"/><rect x="0" y="7" width="18" height="1" fill="#d9b45a"/><rect x="0" y="8" width="18" height="1" fill="#d9b45a"/><rect x="0" y="9" width="18" height="1" fill="#a8343a"/><rect x="0" y="10" width="18" height="1" fill="#a8343a"/><rect x="0" y="11" width="18" height="1" fill="#a8343a"/></svg>
+    </button>
   </nav>
 </header>
 
@@ -329,21 +351,21 @@
   <section class="hero" id="inicio">
     <div class="prompt">yassin@huelva:<span class="path">~</span>$ <span id="typed" data-text="whoami">whoami</span><span class="cursor"></span></div>
     <h1>Yassin Farkhani</h1>
-    <p class="subtitle">Ingeniería Informática <b>//</b> Ciberseguridad <b>//</b> Sistemas Linux</p>
-    <div class="status"><span class="dot"></span><span><span class="ok">[ OK ]</span> Abierto a prácticas y oportunidades de empleo</span></div>
+    <p class="subtitle" data-i18n="hero.subtitle">Ingeniería Informática <b>//</b> Ciberseguridad <b>//</b> Sistemas Linux</p>
+    <div class="status"><span class="dot"></span><span><span class="ok">[ OK ]</span> <span data-i18n="hero.status">Abierto a prácticas y oportunidades de empleo</span></span></div>
   </section>
 
   <!-- Paneles principales -->
   <div class="grid">
     <article class="panel">
-      <h2>Sobre mí</h2>
-      <p>Estudiante de <strong>último curso de Ingeniería Informática</strong> en la Universidad de Huelva, con mención en Ingeniería del Software.</p>
-      <p>Me oriento hacia la <strong>ciberseguridad</strong>, apoyándome en una base sólida de desarrollo de software y sistemas Linux.</p>
-      <p>Mi objetivo es especializarme a través de un máster y de proyectos prácticos como los que verás aquí.</p>
+      <h2 data-i18n="about.title">Sobre mí</h2>
+      <p data-i18n="about.p1">Estudiante de <strong>último curso de Ingeniería Informática</strong> en la Universidad de Huelva, con mención en Ingeniería del Software.</p>
+      <p data-i18n="about.p2">Me oriento hacia la <strong>ciberseguridad</strong>, apoyándome en una base sólida de desarrollo de software y sistemas Linux.</p>
+      <p data-i18n="about.p3">Mi objetivo es especializarme a través de un máster y de proyectos prácticos como los que verás aquí.</p>
     </article>
 
     <article class="panel">
-      <h2>Enlaces</h2>
+      <h2 data-i18n="links.title">Enlaces</h2>
       <div class="links">
         <a class="btn" href="https://github.com/ysssssn" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
@@ -353,22 +375,22 @@
         </div>
         <div class="row">
           <a class="btn" href="https://github.com/ysssssn/is-it-worth-it" target="_blank" rel="noopener">is-it-worth-it</a>
-          <a class="btn" href="#proyectos">Ver todos</a>
+          <a class="btn" href="#proyectos" data-i18n="links.all">Ver todos</a>
         </div>
       </div>
     </article>
 
     <article class="panel">
-      <h2>Estado</h2>
-      <p>Lo que tengo entre manos ahora mismo:</p>
+      <h2 data-i18n="status.title">Estado</h2>
+      <p data-i18n="status.intro">Lo que tengo entre manos ahora mismo:</p>
       <ul class="kv">
-        <li><span class="k">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
-        <li><span class="k">fase</span><span class="fill"></span><span class="v">en desarrollo</span></li>
-        <li><span class="k">curso</span><span class="fill"></span><span class="v">último año</span></li>
-        <li><span class="k">objetivo</span><span class="fill"></span><span class="v">ciberseguridad</span></li>
-        <li><span class="k">busco</span><span class="fill"></span><span class="v">prácticas / empleo</span></li>
-        <li><span class="k">español</span><span class="fill"></span><span class="v">nativo</span></li>
-        <li><span class="k">inglés</span><span class="fill"></span><span class="v">C1 certificado</span></li>
+        <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
+        <li><span class="k" data-i18n="kv.stage">fase</span><span class="fill"></span><span class="v" data-i18n="kv.stage.v">en desarrollo</span></li>
+        <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
+        <li><span class="k" data-i18n="kv.goal">objetivo</span><span class="fill"></span><span class="v" data-i18n="kv.goal.v">ciberseguridad</span></li>
+        <li><span class="k" data-i18n="kv.seek">busco</span><span class="fill"></span><span class="v" data-i18n="kv.seek.v">prácticas / empleo</span></li>
+        <li><span class="k" data-i18n="kv.es">español</span><span class="fill"></span><span class="v" data-i18n="kv.es.v">nativo</span></li>
+        <li><span class="k" data-i18n="kv.en">inglés</span><span class="fill"></span><span class="v" data-i18n="kv.en.v">C1 certificado</span></li>
       </ul>
     </article>
   </div>
@@ -377,12 +399,12 @@
   <section class="block" id="proyectos">
     <div class="section-head with-ctrl">
       <div>
-        <span class="prompt">yassin@huelva:<span class="path">~</span>$ ls ~/proyectos</span>
-        <h2 class="section-title">Proyectos</h2>
+        <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.projects">ls ~/proyectos</span></span>
+        <h2 class="section-title" data-i18n="nav.projects">Proyectos</h2>
       </div>
       <div class="scroll-ctrl" id="scrollCtrl">
-        <button class="btn" type="button" data-dir="-1" aria-label="Proyectos anteriores">&lt;</button>
-        <button class="btn" type="button" data-dir="1" aria-label="Más proyectos">&gt;</button>
+        <button class="btn" type="button" data-dir="-1" aria-label="Proyectos anteriores" data-i18n-aria="aria.prev">&lt;</button>
+        <button class="btn" type="button" data-dir="1" aria-label="Más proyectos" data-i18n-aria="aria.next">&gt;</button>
       </div>
     </div>
 
@@ -393,47 +415,47 @@
       <!-- TFG: siempre el primero -->
       <div class="featured">
         <article class="card">
-          <div class="titlebar"><i></i><i></i><i></i><span>~/proyectos/linuxguard</span><b class="star">★ TFG</b></div>
+          <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.linuxguard">~/proyectos/linuxguard</span><b class="star" data-i18n="lg.star">★ TFG</b></div>
           <div class="card-body">
             <div class="card-top">
               <div>
                 <h3>LinuxGuard</h3>
-                <div class="badge"><span class="nw">[ Trabajo Fin de Grado ·</span> <span class="nw">en desarrollo ]</span></div>
+                <div class="badge" data-i18n="lg.badge"><span class="nw">[ Trabajo Fin de Grado ·</span> <span class="nw">en desarrollo ]</span></div>
               </div>
-              <div class="maint" role="img" aria-label="En progreso">
+              <div class="maint" role="img" aria-label="En progreso" data-i18n-aria="lg.wip">
                 <div class="maint-body">
                   <span class="warn">⚠</span>
-                  <span class="nw">EN PROGRESO</span>
+                  <span class="nw" data-i18n="lg.wip.text">EN PROGRESO</span>
                   <div class="bar"><i></i></div>
                 </div>
               </div>
             </div>
-            <p>Sistema de detección de intrusiones para Linux, desarrollado desde cero. Monitoriza procesos en tiempo real, detecta actividad maliciosa y genera alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
+            <p data-i18n="lg.desc">Sistema de detección de intrusiones para Linux, desarrollado desde cero. Monitoriza procesos en tiempo real, detecta actividad maliciosa y genera alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
             <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">LinuxAudit</span><span class="tag">ptrace</span><span class="tag">MITRE-ATT&amp;CK</span></div>
-            <a class="btn" href="https://github.com/ysssssn/linuxguard" target="_blank" rel="noopener">Ver código →</a>
+            <a class="btn" href="https://github.com/ysssssn/linuxguard" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
           </div>
         </article>
       </div>
 
       <article class="card">
-        <div class="titlebar"><i></i><i></i><i></i><span>~/proyectos/custom-malloc</span></div>
+        <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.malloc">~/proyectos/custom-malloc</span></div>
         <div class="card-body">
           <h3>custom-malloc</h3>
-          <div class="badge">[ bajo nivel ]</div>
-          <p>Implementación propia de <code>malloc</code> y <code>free</code> sobre <code>sbrk</code>, con alineación de memoria, división de bloques y fusión de bloques libres para reducir la fragmentación.</p>
+          <div class="badge" data-i18n="malloc.badge">[ bajo nivel ]</div>
+          <p data-i18n="malloc.desc">Implementación propia de <code>malloc</code> y <code>free</code> sobre <code>sbrk</code>, con alineación de memoria, división de bloques y fusión de bloques libres para reducir la fragmentación.</p>
           <div class="tags"><span class="tag">C++</span><span class="tag">Make</span></div>
-          <a class="btn" href="https://github.com/ysssssn/custom-malloc" target="_blank" rel="noopener">Ver código →</a>
+          <a class="btn" href="https://github.com/ysssssn/custom-malloc" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
         </div>
       </article>
 
       <article class="card">
-        <div class="titlebar"><i></i><i></i><i></i><span>~/proyectos/is-it-worth-it</span></div>
+        <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.iiwi">~/proyectos/is-it-worth-it</span></div>
         <div class="card-body">
           <h3>is-it-worth-it</h3>
           <div class="badge">[ web ]</div>
-          <p>Aplicación web que traduce el precio de cualquier compra a las horas de trabajo que te cuesta pagarla.</p>
+          <p data-i18n="iiwi.desc">Aplicación web que traduce el precio de cualquier compra a las horas de trabajo que te cuesta pagarla.</p>
           <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Flask</span></div>
-          <a class="btn" href="https://github.com/ysssssn/is-it-worth-it" target="_blank" rel="noopener">Ver código →</a>
+          <a class="btn" href="https://github.com/ysssssn/is-it-worth-it" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
         </div>
       </article>
     </div>
@@ -446,18 +468,18 @@
       <h2 class="section-title">Stack</h2>
     </div>
     <div class="stack">
-      <div class="panel"><h3>LENGUAJES</h3><ul><li>C</li><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li></ul></div>
+      <div class="panel"><h3 data-i18n="stack.lang">LENGUAJES</h3><ul><li>C</li><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li></ul></div>
       <div class="panel"><h3>WEB</h3><ul><li>HTML</li><li>CSS</li><li>Flask</li></ul></div>
-      <div class="panel"><h3>SISTEMAS</h3><ul><li>Linux</li><li>Linux Audit</li><li>ptrace</li></ul></div>
-      <div class="panel"><h3>HERRAMIENTAS</h3><ul><li>Git</li><li>GitHub</li><li>Make</li></ul></div>
+      <div class="panel"><h3 data-i18n="stack.sys">SISTEMAS</h3><ul><li>Linux</li><li>Linux Audit</li><li>ptrace</li></ul></div>
+      <div class="panel"><h3 data-i18n="stack.tools">HERRAMIENTAS</h3><ul><li>Git</li><li>GitHub</li><li>Make</li></ul></div>
     </div>
   </section>
 
   <!-- Contacto -->
   <section class="block contact" id="contacto">
     <div class="section-head">
-      <span class="prompt">yassin@huelva:<span class="path">~</span>$ ./contactar.sh</span>
-      <h2 class="section-title">Contacto</h2>
+      <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.contact">./contactar.sh</span></span>
+      <h2 class="section-title" data-i18n="nav.contact">Contacto</h2>
     </div>
     <div class="actions">
       <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
@@ -467,7 +489,7 @@
 </main>
 
 <footer>
-  © <span id="year">2026</span> Yassin Farkhani · alojado en GitHub Pages<span class="cursor"></span>
+  © <span id="year">2026</span> Yassin Farkhani · <span data-i18n="footer.hosted">alojado en GitHub Pages</span><span class="cursor"></span>
 </footer>
 
 <script>
@@ -500,6 +522,88 @@
     });
     window.addEventListener('resize', update);
     update();
+  })();
+
+  // ---------- Idioma (español por defecto, inglés opcional) ----------
+  // El texto en español está en el propio HTML. Aquí solo va la traducción al inglés.
+  // Si falta una traducción, se queda el texto en español.
+  const EN = {
+    'nav.home': 'Home',
+    'nav.projects': 'Projects',
+    'nav.contact': 'Contact',
+    'hero.subtitle': 'Computer Engineering <b>//</b> Cybersecurity <b>//</b> Linux Systems',
+    'hero.status': 'Open to internships and job opportunities',
+    'about.title': 'About me',
+    'about.p1': '<strong>Final-year Computer Engineering</strong> student at the University of Huelva, specialising in Software Engineering.',
+    'about.p2': 'I am focused on <strong>cybersecurity</strong>, backed by a solid foundation in software development and Linux systems.',
+    'about.p3': 'My goal is to specialise through a master\'s degree and hands-on projects like the ones you will find here.',
+    'links.title': 'Links',
+    'links.all': 'View all',
+    'status.title': 'Status',
+    'status.intro': 'What I am working on right now:',
+    'kv.tfg': 'thesis',
+    'kv.stage': 'stage',     'kv.stage.v': 'in development',
+    'kv.year': 'year',       'kv.year.v': 'final year',
+    'kv.goal': 'goal',       'kv.goal.v': 'cybersecurity',
+    'kv.seek': 'seeking',    'kv.seek.v': 'internship / job',
+    'kv.es': 'spanish',      'kv.es.v': 'native',
+    'kv.en': 'english',      'kv.en.v': 'C1 certified',
+    'cmd.projects': 'ls ~/projects',
+    'aria.prev': 'Previous projects',
+    'aria.next': 'More projects',
+    'path.linuxguard': '~/projects/linuxguard',
+    'lg.star': '★ THESIS',
+    'lg.badge': '<span class="nw">[ Bachelor\'s Thesis ·</span> <span class="nw">in development ]</span>',
+    'lg.wip': 'In progress',
+    'lg.wip.text': 'IN PROGRESS',
+    'lg.desc': 'Intrusion detection system for Linux, built from scratch. It monitors processes in real time, detects malicious activity and raises severity-ranked alerts, with rules mapped to MITRE ATT&amp;CK.',
+    'btn.code': 'View code →',
+    'path.malloc': '~/projects/custom-malloc',
+    'malloc.badge': '[ low level ]',
+    'malloc.desc': 'Custom implementation of <code>malloc</code> and <code>free</code> on top of <code>sbrk</code>, with memory alignment, block splitting and free-block coalescing to reduce fragmentation.',
+    'path.iiwi': '~/projects/is-it-worth-it',
+    'iiwi.desc': 'Web app that turns the price of any purchase into the hours of work it takes to pay for it.',
+    'stack.lang': 'LANGUAGES',
+    'stack.sys': 'SYSTEMS',
+    'stack.tools': 'TOOLS',
+    'cmd.contact': './contact.sh',
+    'footer.hosted': 'hosted on GitHub Pages',
+    '_title': 'Yassin Farkhani · Portfolio',
+    '_desc': 'Final-year Computer Engineering student focused on cybersecurity, with a background in software development and Linux systems.',
+    '_btn': 'Cambiar a español'
+  };
+
+  (function () {
+    const textNodes = document.querySelectorAll('[data-i18n]');
+    const ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    const meta = document.getElementById('metaDesc');
+    const btn = document.getElementById('langBtn');
+
+    // Guarda el texto original en español
+    const ES = { _title: document.title, _desc: meta.content, _btn: 'Switch to English' };
+    textNodes.forEach(n => { ES[n.dataset.i18n] ??= n.innerHTML; });
+    ariaNodes.forEach(n => { ES[n.dataset.i18nAria] ??= n.getAttribute('aria-label'); });
+
+    function setLang(lang) {
+      const t = key => (lang === 'en' && EN[key] !== undefined) ? EN[key] : ES[key];
+      textNodes.forEach(n => { n.innerHTML = t(n.dataset.i18n); });
+      ariaNodes.forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
+      document.documentElement.lang = lang;
+      document.title = t('_title');
+      meta.content = t('_desc');
+      btn.setAttribute('aria-label', t('_btn'));
+      btn.title = t('_btn');
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      window.dispatchEvent(new Event('resize')); // recalcula las flechas de proyectos
+    }
+
+    btn.addEventListener('click', () => {
+      setLang(document.documentElement.lang === 'es' ? 'en' : 'es');
+    });
+
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'en') setLang('en');
   })();
 </script>
 </body>
