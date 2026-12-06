@@ -14,6 +14,7 @@
     --lilac-ash:  #a599b5;
     --graphite:   #2e2f2f;
     --ink-black:  #051014;
+
     --bg:      var(--ink-black);
     --panel:   #081619;
     --border:  var(--graphite);
@@ -165,8 +166,10 @@
     display: flex; gap: 2rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding: 12px 6px 22px;
-    margin: -12px -6px 0;
+    --edge: 20px;
+    padding: var(--edge) var(--edge) 22px;
+    margin: calc(-1 * var(--edge)) calc(-1 * var(--edge)) 0;
+    scroll-padding-inline: var(--edge);
     scrollbar-width: thin;
     scrollbar-color: var(--accent) transparent;
   }
@@ -209,17 +212,27 @@
   .projects > .featured { flex-basis: max(460px, calc((100% - 4rem) * .44)); }
   .featured {
     --gold: #d9b45a;
+    position: relative;
     display: flex;
-    padding: 3px;
+    border-radius: 16px;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .featured::before {
+    content: "";
+    position: absolute; inset: -2px;
     border-radius: 16px;
     background: linear-gradient(120deg, #a8791f, #f3d98b 25%, #b8892d 45%, #f7e3a1 65%, #a8791f 85%, #e9c873);
     background-size: 300% 300%;
-    box-shadow: 0 0 12px rgba(217,180,90,.28);
+    opacity: 0;
+    transition: opacity .15s;
     animation: gold-shift 8s ease-in-out infinite;
   }
   @keyframes gold-shift { 50% { background-position: 100% 50%; } }
-  .featured .card { flex: 1; border: none; border-radius: 13px; }
+  .featured:hover { transform: translateY(-3px); box-shadow: 0 0 14px rgba(217,180,90,.3); }
+  .featured:hover::before { opacity: 1; }
+  .featured .card { position: relative; flex: 1; }
   .featured .card:hover { transform: none; }
+  .featured:hover .card { border-color: transparent; }
   .featured .titlebar { background: linear-gradient(90deg, #3a3423, var(--graphite)); }
   .featured .star { margin-left: auto; color: var(--gold); letter-spacing: .1em; font-size: .75rem; }
   .featured .card-body { padding: 1.6rem 1.8rem 1.8rem; }
@@ -298,6 +311,7 @@
     .lang-btn .flag { height: 17px; }
     main { padding: 0 1.1rem 3rem; }
     .grid, .stack { grid-template-columns: 1fr; }
+    .projects { --edge: 14px; }
     .projects > * { flex-basis: 82vw; }
     .projects > .featured { flex-basis: 88vw; }
     .featured .card-body { padding: 1.4rem 1.3rem 1.6rem; }
@@ -410,6 +424,7 @@
           </div>
         </article>
       </div>
+
       <article class="card">
         <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.keysniffer">~/proyectos/keysniffer</span></div>
         <div class="card-body">
@@ -420,6 +435,7 @@
           <a class="btn" href="https://github.com/ysssssn/keysniffer" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
         </div>
       </article>
+
       <article class="card">
         <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.malloc">~/proyectos/custom-malloc</span></div>
         <div class="card-body">
@@ -557,6 +573,7 @@
     const meta = document.getElementById('metaDesc');
     const btn = document.getElementById('langBtn');
 
+    // Guarda el texto original en español
     const ES = { _title: document.title, _desc: meta.content, _btn: 'Switch to English' };
     textNodes.forEach(n => { ES[n.dataset.i18n] ??= n.innerHTML; });
     ariaNodes.forEach(n => { ES[n.dataset.i18nAria] ??= n.getAttribute('aria-label'); });
