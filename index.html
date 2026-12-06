@@ -9,14 +9,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
 <style>
   :root {
-    /* Paleta */
     --ash-grey:   #acbdba;
     --azure-mist: #cddddd;
     --lilac-ash:  #a599b5;
     --graphite:   #2e2f2f;
     --ink-black:  #051014;
-
-    /* Usos */
     --bg:      var(--ink-black);
     --panel:   #081619;
     --border:  var(--graphite);
@@ -38,7 +35,6 @@
     letter-spacing: .02em;
     min-height: 100vh;
   }
-  /* Líneas de escaneo muy sutiles, efecto monitor */
   body::after {
     content: "";
     position: fixed; inset: 0;
@@ -49,7 +45,6 @@
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--accent); color: var(--ink-black); }
 
-  /* ---------- Barra superior ---------- */
   header {
     position: sticky; top: 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -82,7 +77,6 @@
     box-shadow: var(--glow); outline: none;
   }
 
-  /* Botón de idioma con bandera pixelada */
   .lang-btn {
     min-width: 0; padding: .3rem .45rem;
     position: relative; overflow: hidden;
@@ -98,7 +92,6 @@
 
   main { max-width: 1240px; margin: 0 auto; padding: 0 2rem 4rem; }
 
-  /* ---------- Portada ---------- */
   .hero { text-align: center; padding: 4.5rem 0 3.5rem; }
   .prompt { color: var(--accent); font-size: .95rem; }
   .prompt .path { color: var(--text); }
@@ -131,7 +124,6 @@
   }
   @keyframes pulse { 50% { opacity: .3; } }
 
-  /* ---------- Paneles ---------- */
   .grid {
     display: grid; gap: 2rem;
     grid-template-columns: repeat(3, 1fr);
@@ -160,18 +152,15 @@
   .kv .fill { flex: 1; border-bottom: 1px dotted var(--border); transform: translateY(-.4em); min-width: 1rem; }
   .kv .v { color: var(--heading); text-align: right; }
 
-  /* ---------- Secciones ---------- */
   section.block { padding-top: 5rem; scroll-margin-top: 4rem; }
   .section-head { margin-bottom: 1.6rem; }
   .section-head .prompt { display: block; margin-bottom: .3rem; }
 
-  /* Tarjetas de proyecto con barra de ventana */
   .section-head.with-ctrl { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
   .scroll-ctrl { display: none; gap: .6rem; margin-bottom: .9rem; }
   .scroll-ctrl.show { display: flex; }
   .scroll-ctrl .btn { min-width: 0; width: 2.6rem; padding: .35rem 0; }
 
-  /* Fila de proyectos con desplazamiento horizontal */
   .projects {
     display: flex; gap: 2rem;
     overflow-x: auto;
@@ -184,7 +173,6 @@
   .projects::-webkit-scrollbar { height: 8px; }
   .projects::-webkit-scrollbar-track { background: var(--panel); border: 1px solid var(--border); }
   .projects::-webkit-scrollbar-thumb { background: var(--accent); }
-  /* En escritorio caben el TFG y dos proyectos; el resto queda a la derecha para deslizar */
   .projects > * { flex: 0 0 max(300px, calc((100% - 4rem) * .28)); scroll-snap-align: start; }
 
   .card {
@@ -218,7 +206,6 @@
   .tag::before { content: "#"; color: var(--accent); }
   code { color: var(--heading); }
 
-  /* Proyecto TFG: más grande y con marco dorado */
   .projects > .featured { flex-basis: max(460px, calc((100% - 4rem) * .44)); }
   .featured {
     --gold: #d9b45a;
@@ -246,9 +233,7 @@
     gap: 1rem; margin-bottom: .8rem;
   }
   .card-top .badge { margin-bottom: 0; }
-
-  /* Señal de "en progreso": misma altura que título + etiqueta,
-     y borde derecho alineado con "★ TFG" de la barra superior */
+  
   .maint {
     flex: 0 0 auto;
     display: flex; flex-direction: column;
@@ -283,13 +268,11 @@
   }
   @keyframes progress { to { left: 100%; } }
 
-  /* Stack */
   .stack { display: grid; gap: 2rem; grid-template-columns: repeat(4, 1fr); }
   .stack .panel h3 { color: var(--accent); font-size: .95rem; margin-bottom: .8rem; letter-spacing: .08em; }
   .stack ul { list-style: none; }
   .stack li::before { content: "> "; color: var(--accent); }
 
-  /* Contacto */
   .contact { text-align: center; }
   .contact p { max-width: 560px; margin: 0 auto 1.6rem; }
   .contact .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
@@ -301,7 +284,6 @@
     font-size: .8rem; color: var(--text); opacity: .8;
   }
 
-  /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
     .grid { grid-template-columns: 1fr 1fr; }
     .grid > :last-child { grid-column: 1 / -1; }
@@ -338,7 +320,6 @@
     <a class="btn" href="#proyectos" data-i18n="nav.projects">Proyectos</a>
     <a class="btn" href="#stack">Stack</a>
     <a class="btn" href="#contacto" data-i18n="nav.contact">Contacto</a>
-    <!-- Cambio de idioma: muestra la bandera del idioma al que se cambia -->
     <button class="btn lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="Switch to English">
       <svg class="flag flag-en" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#cddddd"/><rect x="1" y="0" width="3" height="1" fill="#b5434f"/><rect x="4" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="0" width="1" height="1" fill="#cddddd"/><rect x="11" y="0" width="2" height="1" fill="#b5434f"/><rect x="13" y="0" width="1" height="1" fill="#cddddd"/><rect x="14" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="0" width="3" height="1" fill="#b5434f"/><rect x="23" y="0" width="1" height="1" fill="#cddddd"/><rect x="0" y="1" width="3" height="1" fill="#cddddd"/><rect x="3" y="1" width="3" height="1" fill="#b5434f"/><rect x="6" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="1" width="1" height="1" fill="#cddddd"/><rect x="11" y="1" width="2" height="1" fill="#b5434f"/><rect x="13" y="1" width="1" height="1" fill="#cddddd"/><rect x="14" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="1" width="3" height="1" fill="#b5434f"/><rect x="21" y="1" width="3" height="1" fill="#cddddd"/><rect x="0" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="2" width="3" height="1" fill="#cddddd"/><rect x="5" y="2" width="3" height="1" fill="#b5434f"/><rect x="8" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="2" width="1" height="1" fill="#cddddd"/><rect x="11" y="2" width="2" height="1" fill="#b5434f"/><rect x="13" y="2" width="1" height="1" fill="#cddddd"/><rect x="14" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="2" width="3" height="1" fill="#b5434f"/><rect x="19" y="2" width="3" height="1" fill="#cddddd"/><rect x="22" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="3" width="3" height="1" fill="#cddddd"/><rect x="7" y="3" width="3" height="1" fill="#b5434f"/><rect x="10" y="3" width="1" height="1" fill="#cddddd"/><rect x="11" y="3" width="2" height="1" fill="#b5434f"/><rect x="13" y="3" width="1" height="1" fill="#cddddd"/><rect x="14" y="3" width="3" height="1" fill="#b5434f"/><rect x="17" y="3" width="3" height="1" fill="#cddddd"/><rect x="20" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="4" width="11" height="1" fill="#cddddd"/><rect x="11" y="4" width="2" height="1" fill="#b5434f"/><rect x="13" y="4" width="11" height="1" fill="#cddddd"/><rect x="0" y="5" width="24" height="1" fill="#b5434f"/><rect x="0" y="6" width="24" height="1" fill="#b5434f"/><rect x="0" y="7" width="11" height="1" fill="#cddddd"/><rect x="11" y="7" width="2" height="1" fill="#b5434f"/><rect x="13" y="7" width="11" height="1" fill="#cddddd"/><rect x="0" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="8" width="3" height="1" fill="#cddddd"/><rect x="7" y="8" width="3" height="1" fill="#b5434f"/><rect x="10" y="8" width="1" height="1" fill="#cddddd"/><rect x="11" y="8" width="2" height="1" fill="#b5434f"/><rect x="13" y="8" width="1" height="1" fill="#cddddd"/><rect x="14" y="8" width="3" height="1" fill="#b5434f"/><rect x="17" y="8" width="3" height="1" fill="#cddddd"/><rect x="20" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="9" width="3" height="1" fill="#cddddd"/><rect x="5" y="9" width="3" height="1" fill="#b5434f"/><rect x="8" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="9" width="1" height="1" fill="#cddddd"/><rect x="11" y="9" width="2" height="1" fill="#b5434f"/><rect x="13" y="9" width="1" height="1" fill="#cddddd"/><rect x="14" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="9" width="3" height="1" fill="#b5434f"/><rect x="19" y="9" width="3" height="1" fill="#cddddd"/><rect x="22" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="10" width="3" height="1" fill="#cddddd"/><rect x="3" y="10" width="3" height="1" fill="#b5434f"/><rect x="6" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="10" width="1" height="1" fill="#cddddd"/><rect x="11" y="10" width="2" height="1" fill="#b5434f"/><rect x="13" y="10" width="1" height="1" fill="#cddddd"/><rect x="14" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="10" width="3" height="1" fill="#b5434f"/><rect x="21" y="10" width="3" height="1" fill="#cddddd"/><rect x="0" y="11" width="1" height="1" fill="#cddddd"/><rect x="1" y="11" width="3" height="1" fill="#b5434f"/><rect x="4" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="11" width="1" height="1" fill="#cddddd"/><rect x="11" y="11" width="2" height="1" fill="#b5434f"/><rect x="13" y="11" width="1" height="1" fill="#cddddd"/><rect x="14" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="11" width="3" height="1" fill="#b5434f"/><rect x="23" y="11" width="1" height="1" fill="#cddddd"/></svg>
       <svg class="flag flag-es" viewBox="0 0 18 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="18" height="1" fill="#a8343a"/><rect x="0" y="1" width="18" height="1" fill="#a8343a"/><rect x="0" y="2" width="18" height="1" fill="#a8343a"/><rect x="0" y="3" width="18" height="1" fill="#d9b45a"/><rect x="0" y="4" width="18" height="1" fill="#d9b45a"/><rect x="0" y="5" width="18" height="1" fill="#d9b45a"/><rect x="0" y="6" width="18" height="1" fill="#d9b45a"/><rect x="0" y="7" width="18" height="1" fill="#d9b45a"/><rect x="0" y="8" width="18" height="1" fill="#d9b45a"/><rect x="0" y="9" width="18" height="1" fill="#a8343a"/><rect x="0" y="10" width="18" height="1" fill="#a8343a"/><rect x="0" y="11" width="18" height="1" fill="#a8343a"/></svg>
@@ -347,7 +328,6 @@
 </header>
 
 <main>
-  <!-- Portada -->
   <section class="hero" id="inicio">
     <div class="prompt">yassin@huelva:<span class="path">~</span>$ <span id="typed" data-text="whoami">whoami</span><span class="cursor"></span></div>
     <h1>Yassin Farkhani</h1>
@@ -355,7 +335,6 @@
     <div class="status"><span class="dot"></span><span><span class="ok">[ OK ]</span> <span data-i18n="hero.status">Abierto a prácticas y oportunidades de empleo</span></span></div>
   </section>
 
-  <!-- Paneles principales -->
   <div class="grid">
     <article class="panel">
       <h2 data-i18n="about.title">Sobre mí</h2>
@@ -395,7 +374,6 @@
     </article>
   </div>
 
-  <!-- Proyectos -->
   <section class="block" id="proyectos">
     <div class="section-head with-ctrl">
       <div>
@@ -408,11 +386,7 @@
       </div>
     </div>
 
-    <!-- Fila de proyectos. El TFG va siempre el primero.
-         Para añadir un proyecto nuevo, copia un bloque <article class="card"> completo
-         y pégalo al final de esta lista. Si no caben, la fila se desliza en horizontal. -->
     <div class="projects" id="projects">
-      <!-- TFG: siempre el primero -->
       <div class="featured">
         <article class="card">
           <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.linuxguard">~/proyectos/linuxguard</span><b class="star" data-i18n="lg.star">★ TFG</b></div>
@@ -436,7 +410,16 @@
           </div>
         </article>
       </div>
-
+      <article class="card">
+        <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.keysniffer">~/proyectos/keysniffer</span></div>
+        <div class="card-body">
+          <h3>Keysniffer</h3>
+          <div class="badge" data-i18n="keysniffer.badge">[ seguridad · en desarrollo ]</div>
+          <p data-i18n="keysniffer.desc">Herramienta de línea de comandos que detecta secretos filtrados en el código, como claves de API, tokens y claves privadas, mediante reglas configurables.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">DevSecOps</span><span class="tag">pytest</span></div>
+          <a class="btn" href="https://github.com/ysssssn/keysniffer" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
+        </div>
+      </article>
       <article class="card">
         <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.malloc">~/proyectos/custom-malloc</span></div>
         <div class="card-body">
@@ -461,7 +444,6 @@
     </div>
   </section>
 
-  <!-- Stack -->
   <section class="block" id="stack">
     <div class="section-head">
       <span class="prompt">yassin@huelva:<span class="path">~</span>$ cat stack.txt</span>
@@ -475,7 +457,6 @@
     </div>
   </section>
 
-  <!-- Contacto -->
   <section class="block contact" id="contacto">
     <div class="section-head">
       <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.contact">./contactar.sh</span></span>
@@ -493,10 +474,8 @@
 </footer>
 
 <script>
-  // Año del pie de página
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Efecto de escritura del comando de la portada
   (function () {
     const el = document.getElementById('typed');
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -509,7 +488,6 @@
     }, 500);
   })();
 
-  // Flechas para desplazar la fila de proyectos (solo aparecen si no caben todos)
   (function () {
     const row = document.getElementById('projects');
     const ctrl = document.getElementById('scrollCtrl');
@@ -524,9 +502,6 @@
     update();
   })();
 
-  // ---------- Idioma (español por defecto, inglés opcional) ----------
-  // El texto en español está en el propio HTML. Aquí solo va la traducción al inglés.
-  // Si falta una traducción, se queda el texto en español.
   const EN = {
     'nav.home': 'Home',
     'nav.projects': 'Projects',
@@ -558,6 +533,9 @@
     'lg.wip.text': 'IN PROGRESS',
     'lg.desc': 'Intrusion detection system for Linux, built from scratch. It monitors processes in real time, detects malicious activity and raises severity-ranked alerts, with rules mapped to MITRE ATT&amp;CK.',
     'btn.code': 'View code →',
+    'path.keysniffer': '~/projects/keysniffer',
+    'keysniffer.badge': '[ security · in development ]',
+    'keysniffer.desc': 'Command-line tool that finds leaked secrets in code, such as API keys, tokens and private keys, using configurable rules.',
     'path.malloc': '~/projects/custom-malloc',
     'malloc.badge': '[ low level ]',
     'malloc.desc': 'Custom implementation of <code>malloc</code> and <code>free</code> on top of <code>sbrk</code>, with memory alignment, block splitting and free-block coalescing to reduce fragmentation.',
@@ -579,7 +557,6 @@
     const meta = document.getElementById('metaDesc');
     const btn = document.getElementById('langBtn');
 
-    // Guarda el texto original en español
     const ES = { _title: document.title, _desc: meta.content, _btn: 'Switch to English' };
     textNodes.forEach(n => { ES[n.dataset.i18n] ??= n.innerHTML; });
     ariaNodes.forEach(n => { ES[n.dataset.i18nAria] ??= n.getAttribute('aria-label'); });
