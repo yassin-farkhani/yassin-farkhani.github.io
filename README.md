@@ -1,8 +1,8 @@
-# ysssssn.github.io
+# yassin-farkhani.github.io
 
 Código fuente de mi portfolio personal, publicado con GitHub Pages.
 
-**Web:** [ysssssn.github.io](https://ysssssn.github.io)
+**Web:** [yassin-farkhani.github.io](https://yassin-farkhani.github.io)
 
 ## Sobre la web
 
@@ -26,4 +26,4 @@ No necesita instalación: basta con abrir `index.html` en el navegador.
 
 ## Contacto
 
-[GitHub](https://github.com/ysssssn) · [LinkedIn](https://www.linkedin.com/in/yassin-farkhani/)
+[GitHub](https://github.com/yassin-farkhani) · [LinkedIn](https://www.linkedin.com/in/yassin-farkhani/)
