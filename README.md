@@ -2,7 +2,7 @@
 
 Código fuente de mi portfolio personal, publicado con GitHub Pages.
 
-**Web:** [yassin-farkhani.github.io](https://yassin-farkhani.github.io)
+**Web:** [yassin-farkhani.dev](https://yassin-farkhani.dev)
 
 ## Sobre la web
 
@@ -17,6 +17,7 @@ Portfolio con estética de terminal en el que presento quién soy, mis proyectos
 ```
 index.html   → la web completa (estructura, estilos y script)
 .nojekyll    → indica a GitHub Pages que sirva los archivos tal cual
+CNAME        → dominio personalizado (yassin-farkhani.dev)
 README.md    → este archivo
 ```
 
