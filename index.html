@@ -55,6 +55,7 @@
     backdrop-filter: blur(4px);
   }
   .logo {
+    white-space: nowrap;
     font-weight: 700; font-size: 1.1rem; color: var(--heading);
     text-shadow: var(--glow);
   }
@@ -299,6 +300,10 @@
     font-size: .8rem; color: var(--text); opacity: .8;
   }
 
+  @media (max-width: 920px) {
+    header { flex-direction: column; padding: .8rem 1rem; }
+    nav { justify-content: center; }
+  }
   @media (max-width: 1000px) {
     .grid { grid-template-columns: 1fr 1fr; }
     .grid > :last-child { grid-column: 1 / -1; }
@@ -330,7 +335,7 @@
 <body>
 
 <header>
-  <a class="logo" href="#inicio">&gt;_ yassin<span>.dev</span></a>
+  <a class="logo" href="#inicio">&gt;_ yassin-farkhani<span>.dev</span></a>
   <nav>
     <a class="btn" href="#inicio" data-i18n="nav.home" style="--chars:6">Inicio</a>
     <a class="btn" href="#proyectos" data-i18n="nav.projects" style="--chars:9">Proyectos</a>
