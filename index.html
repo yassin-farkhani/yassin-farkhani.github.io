@@ -60,6 +60,8 @@
   }
   .logo span { color: var(--accent); }
   nav { display: flex; gap: .75rem; flex-wrap: wrap; }
+  nav .btn { min-width: max(6.5rem, calc(var(--chars, 0) * (1ch + .06em) + 2rem + 4px)); }
+  nav .lang-btn { min-width: 0; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -246,7 +248,7 @@
     gap: 1rem; margin-bottom: .8rem;
   }
   .card-top .badge { margin-bottom: 0; }
-  
+
   .maint {
     flex: 0 0 auto;
     display: flex; flex-direction: column;
@@ -306,7 +308,7 @@
     header { flex-direction: column; padding: .8rem 1rem; }
     nav { justify-content: center; gap: .4rem; flex-wrap: nowrap; }
     .btn { min-width: 0; }
-    nav .btn { padding: .4rem .5rem; font-size: .76rem; letter-spacing: .02em; }
+    nav .btn { padding: .4rem .5rem; font-size: .76rem; letter-spacing: .02em; min-width: calc(var(--chars, 0) * (1ch + .02em) + 1rem + 4px); }
     nav .lang-btn { padding: .3rem .4rem; }
     .lang-btn .flag { height: 17px; }
     main { padding: 0 1.1rem 3rem; }
@@ -330,13 +332,13 @@
 <header>
   <a class="logo" href="#inicio">&gt;_ yassin<span>.dev</span></a>
   <nav>
-    <a class="btn" href="#inicio" data-i18n="nav.home">Inicio</a>
-    <a class="btn" href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a class="btn" href="#inicio" data-i18n="nav.home" style="--chars:6">Inicio</a>
+    <a class="btn" href="#proyectos" data-i18n="nav.projects" style="--chars:9">Proyectos</a>
     <a class="btn" href="#stack">Stack</a>
-    <a class="btn" href="#contacto" data-i18n="nav.contact">Contacto</a>
+    <a class="btn" href="#contacto" data-i18n="nav.contact" style="--chars:8">Contacto</a>
     <button class="btn lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="Switch to English">
       <svg class="flag flag-en" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#cddddd"/><rect x="1" y="0" width="3" height="1" fill="#b5434f"/><rect x="4" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="0" width="1" height="1" fill="#cddddd"/><rect x="11" y="0" width="2" height="1" fill="#b5434f"/><rect x="13" y="0" width="1" height="1" fill="#cddddd"/><rect x="14" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="0" width="3" height="1" fill="#b5434f"/><rect x="23" y="0" width="1" height="1" fill="#cddddd"/><rect x="0" y="1" width="3" height="1" fill="#cddddd"/><rect x="3" y="1" width="3" height="1" fill="#b5434f"/><rect x="6" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="1" width="1" height="1" fill="#cddddd"/><rect x="11" y="1" width="2" height="1" fill="#b5434f"/><rect x="13" y="1" width="1" height="1" fill="#cddddd"/><rect x="14" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="1" width="3" height="1" fill="#b5434f"/><rect x="21" y="1" width="3" height="1" fill="#cddddd"/><rect x="0" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="2" width="3" height="1" fill="#cddddd"/><rect x="5" y="2" width="3" height="1" fill="#b5434f"/><rect x="8" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="2" width="1" height="1" fill="#cddddd"/><rect x="11" y="2" width="2" height="1" fill="#b5434f"/><rect x="13" y="2" width="1" height="1" fill="#cddddd"/><rect x="14" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="2" width="3" height="1" fill="#b5434f"/><rect x="19" y="2" width="3" height="1" fill="#cddddd"/><rect x="22" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="3" width="3" height="1" fill="#cddddd"/><rect x="7" y="3" width="3" height="1" fill="#b5434f"/><rect x="10" y="3" width="1" height="1" fill="#cddddd"/><rect x="11" y="3" width="2" height="1" fill="#b5434f"/><rect x="13" y="3" width="1" height="1" fill="#cddddd"/><rect x="14" y="3" width="3" height="1" fill="#b5434f"/><rect x="17" y="3" width="3" height="1" fill="#cddddd"/><rect x="20" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="4" width="11" height="1" fill="#cddddd"/><rect x="11" y="4" width="2" height="1" fill="#b5434f"/><rect x="13" y="4" width="11" height="1" fill="#cddddd"/><rect x="0" y="5" width="24" height="1" fill="#b5434f"/><rect x="0" y="6" width="24" height="1" fill="#b5434f"/><rect x="0" y="7" width="11" height="1" fill="#cddddd"/><rect x="11" y="7" width="2" height="1" fill="#b5434f"/><rect x="13" y="7" width="11" height="1" fill="#cddddd"/><rect x="0" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="8" width="3" height="1" fill="#cddddd"/><rect x="7" y="8" width="3" height="1" fill="#b5434f"/><rect x="10" y="8" width="1" height="1" fill="#cddddd"/><rect x="11" y="8" width="2" height="1" fill="#b5434f"/><rect x="13" y="8" width="1" height="1" fill="#cddddd"/><rect x="14" y="8" width="3" height="1" fill="#b5434f"/><rect x="17" y="8" width="3" height="1" fill="#cddddd"/><rect x="20" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="9" width="3" height="1" fill="#cddddd"/><rect x="5" y="9" width="3" height="1" fill="#b5434f"/><rect x="8" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="9" width="1" height="1" fill="#cddddd"/><rect x="11" y="9" width="2" height="1" fill="#b5434f"/><rect x="13" y="9" width="1" height="1" fill="#cddddd"/><rect x="14" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="9" width="3" height="1" fill="#b5434f"/><rect x="19" y="9" width="3" height="1" fill="#cddddd"/><rect x="22" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="10" width="3" height="1" fill="#cddddd"/><rect x="3" y="10" width="3" height="1" fill="#b5434f"/><rect x="6" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="10" width="1" height="1" fill="#cddddd"/><rect x="11" y="10" width="2" height="1" fill="#b5434f"/><rect x="13" y="10" width="1" height="1" fill="#cddddd"/><rect x="14" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="10" width="3" height="1" fill="#b5434f"/><rect x="21" y="10" width="3" height="1" fill="#cddddd"/><rect x="0" y="11" width="1" height="1" fill="#cddddd"/><rect x="1" y="11" width="3" height="1" fill="#b5434f"/><rect x="4" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="11" width="1" height="1" fill="#cddddd"/><rect x="11" y="11" width="2" height="1" fill="#b5434f"/><rect x="13" y="11" width="1" height="1" fill="#cddddd"/><rect x="14" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="11" width="3" height="1" fill="#b5434f"/><rect x="23" y="11" width="1" height="1" fill="#cddddd"/></svg>
-      <svg class="flag flag-es" viewBox="0 0 18 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="18" height="1" fill="#a8343a"/><rect x="0" y="1" width="18" height="1" fill="#a8343a"/><rect x="0" y="2" width="18" height="1" fill="#a8343a"/><rect x="0" y="3" width="18" height="1" fill="#d9b45a"/><rect x="0" y="4" width="18" height="1" fill="#d9b45a"/><rect x="0" y="5" width="18" height="1" fill="#d9b45a"/><rect x="0" y="6" width="18" height="1" fill="#d9b45a"/><rect x="0" y="7" width="18" height="1" fill="#d9b45a"/><rect x="0" y="8" width="18" height="1" fill="#d9b45a"/><rect x="0" y="9" width="18" height="1" fill="#a8343a"/><rect x="0" y="10" width="18" height="1" fill="#a8343a"/><rect x="0" y="11" width="18" height="1" fill="#a8343a"/></svg>
+      <svg class="flag flag-es" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="24" height="1" fill="#a8343a"/><rect x="0" y="1" width="24" height="1" fill="#a8343a"/><rect x="0" y="2" width="24" height="1" fill="#a8343a"/><rect x="0" y="3" width="24" height="1" fill="#d9b45a"/><rect x="0" y="4" width="24" height="1" fill="#d9b45a"/><rect x="0" y="5" width="24" height="1" fill="#d9b45a"/><rect x="0" y="6" width="24" height="1" fill="#d9b45a"/><rect x="0" y="7" width="24" height="1" fill="#d9b45a"/><rect x="0" y="8" width="24" height="1" fill="#d9b45a"/><rect x="0" y="9" width="24" height="1" fill="#a8343a"/><rect x="0" y="10" width="24" height="1" fill="#a8343a"/><rect x="0" y="11" width="24" height="1" fill="#a8343a"/></svg>
     </button>
   </nav>
 </header>
@@ -573,7 +575,6 @@
     const meta = document.getElementById('metaDesc');
     const btn = document.getElementById('langBtn');
 
-    // Guarda el texto original en español
     const ES = { _title: document.title, _desc: meta.content, _btn: 'Switch to English' };
     textNodes.forEach(n => { ES[n.dataset.i18n] ??= n.innerHTML; });
     ariaNodes.forEach(n => { ES[n.dataset.i18nAria] ??= n.getAttribute('aria-label'); });
@@ -588,7 +589,7 @@
       btn.setAttribute('aria-label', t('_btn'));
       btn.title = t('_btn');
       try { localStorage.setItem('lang', lang); } catch (e) {}
-      window.dispatchEvent(new Event('resize')); // recalcula las flechas de proyectos
+      window.dispatchEvent(new Event('resize'));
     }
 
     btn.addEventListener('click', () => {
