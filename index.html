@@ -326,10 +326,6 @@
     .hero { padding: 3rem 0 2.5rem; }
     h1 { letter-spacing: .06em; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
-  }
 </style>
 </head>
 <body>
@@ -501,7 +497,7 @@
 
   (function () {
     const el = document.getElementById('typed');
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el) return;
     const text = el.dataset.text;
     el.textContent = '';
     let i = 0;
