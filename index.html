@@ -2,12 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-660j7/xOgwAfzN+7plpmH6h87ItrDX3jsTGCS4ILBp0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yassin Farkhani · Portfolio</title>
 <meta name="description" id="metaDesc" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23051014'/%3E%3Cpath d='M7 10l7 6-7 6' fill='none' stroke='%23a599b5' stroke-width='3'/%3E%3Crect x='16' y='21' width='9' height='3' fill='%23cddddd'/%3E%3C/svg%3E">
 <style>
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
+  }
+
   :root {
     --ash-grey:   #acbdba;
     --azure-mist: #cddddd;
@@ -45,6 +54,7 @@
   }
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--accent); color: var(--ink-black); }
+  .nw { white-space: nowrap; }
 
   header {
     position: sticky; top: 0; z-index: 50;
@@ -176,6 +186,7 @@
     scrollbar-width: thin;
     scrollbar-color: var(--accent) transparent;
   }
+  .projects:focus-visible { outline: 1px dashed var(--accent); outline-offset: 2px; }
   .projects::-webkit-scrollbar { height: 8px; }
   .projects::-webkit-scrollbar-track { background: var(--panel); border: 1px solid var(--border); }
   .projects::-webkit-scrollbar-thumb { background: var(--accent); }
@@ -367,10 +378,10 @@
         <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
         <div class="row">
           <a class="btn" href="https://github.com/yassin-farkhani/linuxguard" target="_blank" rel="noopener">LinuxGuard</a>
-          <a class="btn" href="https://github.com/yassin-farkhani/custom-malloc" target="_blank" rel="noopener">custom-malloc</a>
+          <a class="btn" href="https://github.com/yassin-farkhani/keysniffer" target="_blank" rel="noopener">Keysniffer</a>
         </div>
         <div class="row">
-          <a class="btn" href="https://github.com/yassin-farkhani/is-it-worth-it" target="_blank" rel="noopener">is-it-worth-it</a>
+          <a class="btn" href="https://github.com/yassin-farkhani/custom-malloc" target="_blank" rel="noopener">custom-malloc</a>
           <a class="btn" href="#proyectos" data-i18n="links.all">Ver todos</a>
         </div>
       </div>
@@ -378,10 +389,9 @@
 
     <article class="panel">
       <h2 data-i18n="status.title">Estado</h2>
-      <p data-i18n="status.intro">Lo que tengo entre manos ahora mismo:</p>
+      <p data-i18n="status.intro">En resumen:</p>
       <ul class="kv">
         <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
-        <li><span class="k" data-i18n="kv.stage">fase</span><span class="fill"></span><span class="v" data-i18n="kv.stage.v">en desarrollo</span></li>
         <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
         <li><span class="k" data-i18n="kv.goal">objetivo</span><span class="fill"></span><span class="v" data-i18n="kv.goal.v">ciberseguridad</span></li>
         <li><span class="k" data-i18n="kv.seek">busco</span><span class="fill"></span><span class="v" data-i18n="kv.seek.v">prácticas / empleo</span></li>
@@ -403,7 +413,7 @@
       </div>
     </div>
 
-    <div class="projects" id="projects">
+    <div class="projects" id="projects" tabindex="0" role="region" aria-label="Proyectos" data-i18n-aria="aria.projects">
       <div class="featured">
         <article class="card">
           <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.linuxguard">~/proyectos/linuxguard</span><b class="star" data-i18n="lg.star">★ TFG</b></div>
@@ -421,7 +431,7 @@
                 </div>
               </div>
             </div>
-            <p data-i18n="lg.desc">Sistema de detección de intrusiones para Linux, desarrollado desde cero. Monitoriza procesos en tiempo real, detecta actividad maliciosa y genera alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
+            <p data-i18n="lg.desc">Sistema de detección de intrusiones para Linux, desarrollado desde cero. Su objetivo es monitorizar procesos en tiempo real, detectar actividad maliciosa y generar alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
             <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">LinuxAudit</span><span class="tag">ptrace</span><span class="tag">MITRE-ATT&amp;CK</span></div>
             <a class="btn" href="https://github.com/yassin-farkhani/linuxguard" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
           </div>
@@ -481,6 +491,7 @@
       <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.contact">./contactar.sh</span></span>
       <h2 class="section-title" data-i18n="nav.contact">Contacto</h2>
     </div>
+    <p data-i18n="contact.text">Para prácticas, colaboraciones o cualquier consulta, escríbeme por LinkedIn.</p>
     <div class="actions">
       <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/yassin-farkhani" target="_blank" rel="noopener">GitHub</a>
@@ -534,9 +545,8 @@
     'links.title': 'Links',
     'links.all': 'View all',
     'status.title': 'Status',
-    'status.intro': 'What I am working on right now:',
+    'status.intro': 'At a glance:',
     'kv.tfg': 'thesis',
-    'kv.stage': 'stage',     'kv.stage.v': 'in development',
     'kv.year': 'year',       'kv.year.v': 'final year',
     'kv.goal': 'goal',       'kv.goal.v': 'cybersecurity',
     'kv.seek': 'seeking',    'kv.seek.v': 'internship / job',
@@ -545,12 +555,13 @@
     'cmd.projects': 'ls ~/projects',
     'aria.prev': 'Previous projects',
     'aria.next': 'More projects',
+    'aria.projects': 'Projects',
     'path.linuxguard': '~/projects/linuxguard',
     'lg.star': '★ THESIS',
     'lg.badge': '<span class="nw">[ Bachelor\'s Thesis ·</span> <span class="nw">in development ]</span>',
     'lg.wip': 'In progress',
     'lg.wip.text': 'IN PROGRESS',
-    'lg.desc': 'Intrusion detection system for Linux, built from scratch. It monitors processes in real time, detects malicious activity and raises severity-ranked alerts, with rules mapped to MITRE ATT&amp;CK.',
+    'lg.desc': 'Intrusion detection system for Linux, built from scratch. It aims to monitor processes in real time, detect malicious activity and raise severity-ranked alerts, with rules mapped to MITRE ATT&amp;CK.',
     'btn.code': 'View code →',
     'path.keysniffer': '~/projects/keysniffer',
     'keysniffer.badge': '[ security · in development ]',
@@ -564,6 +575,7 @@
     'stack.sys': 'SYSTEMS',
     'stack.tools': 'TOOLS',
     'cmd.contact': './contact.sh',
+    'contact.text': 'For internships, collaborations or any enquiry, message me on LinkedIn.',
     'footer.hosted': 'hosted on GitHub Pages',
     '_title': 'Yassin Farkhani · Portfolio',
     '_desc': 'Final-year Computer Engineering student focused on cybersecurity, with a background in software development and Linux systems.',
@@ -580,7 +592,7 @@
     textNodes.forEach(n => { ES[n.dataset.i18n] ??= n.innerHTML; });
     ariaNodes.forEach(n => { ES[n.dataset.i18nAria] ??= n.getAttribute('aria-label'); });
 
-    function setLang(lang) {
+    function setLang(lang, persist = true) {
       const t = key => (lang === 'en' && EN[key] !== undefined) ? EN[key] : ES[key];
       textNodes.forEach(n => { n.innerHTML = t(n.dataset.i18n); });
       ariaNodes.forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
@@ -589,7 +601,7 @@
       meta.content = t('_desc');
       btn.setAttribute('aria-label', t('_btn'));
       btn.title = t('_btn');
-      try { localStorage.setItem('lang', lang); } catch (e) {}
+      if (persist) { try { localStorage.setItem('lang', lang); } catch (e) {} }
       window.dispatchEvent(new Event('resize'));
     }
 
@@ -599,7 +611,9 @@
 
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
     if (saved === 'en') setLang('en');
+    else if (saved === null && !langs.some(l => /^es\b/i.test(l))) setLang('en', false);
   })();
 </script>
 </body>
