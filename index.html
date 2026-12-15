@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fhbpqYp+XWRVdMkJGT5G00eGq36YtdQKxGb7HsTsc48='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oBegV4beou4rfIvvKN2vVJcauLxnPE5z092mCIyJ7Js='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yassin Farkhani · Portfolio</title>
 <meta name="description" id="metaDesc" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
@@ -110,9 +110,9 @@
   .prompt { color: var(--accent); font-size: .95rem; }
   .prompt .path { color: var(--text); }
   .cursor {
-    display: inline-block; width: .6em; height: 1.1em;
-    background: var(--accent); vertical-align: text-bottom;
-    margin-left: 2px; animation: blink 1s steps(1) infinite;
+    display: inline-block; width: 1ch; height: 1.05em;
+    background: var(--accent); vertical-align: -.18em;
+    animation: blink 1s steps(1) infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
 
@@ -405,7 +405,6 @@
 
     <article class="panel">
       <h2 data-i18n="status.title">Estado</h2>
-      <p data-i18n="status.intro">En resumen:</p>
       <ul class="kv">
         <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
         <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
@@ -573,7 +572,6 @@
     'links.title': 'Links',
     'links.all': 'View all',
     'status.title': 'Status',
-    'status.intro': 'At a glance:',
     'kv.tfg': 'thesis',
     'kv.year': 'year',       'kv.year.v': 'final year',
     'kv.goal': 'goal',       'kv.goal.v': 'cybersecurity',
