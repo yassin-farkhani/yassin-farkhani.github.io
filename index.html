@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xIYCLS70r/VGfhGdGt6hM7p800I0SaXvRwknk+xkJlQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UgI+fXh9Xt6qRw/m7jU8QVG2QRATFAqeSqlMhYtIPzM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yassin Farkhani · Portfolio</title>
 <meta name="description" id="metaDesc" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
@@ -42,7 +42,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: .5rem; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -128,7 +128,8 @@
   .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin: 0 -4px; }
 
   section.block { padding: 6.5rem var(--side) 0; }
-  #proyectos { padding: 3rem 0 0; }
+  #sobre-mi { padding-top: 3rem; }
+  #proyectos { padding-left: 0; padding-right: 0; }
   #proyectos .section-head { padding: 0 var(--side); }
   h2 { font-family: var(--pixel); font-weight: 400; font-size: 48px; line-height: 1.15; letter-spacing: 0; color: var(--heading); margin-top: .9rem; }
   .section-head { margin-bottom: 2.2rem; }
@@ -190,10 +191,10 @@
   footer { margin-top: 7rem; padding: 1.4rem var(--side); border-top: 4px solid var(--border); font-size: .8rem; }
 
   .projects {
-    display: flex; gap: 2rem; align-items: flex-end;
+    display: flex; gap: 2.4rem; align-items: flex-end;
     overflow-x: auto; overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    padding: 44px var(--side) 22px;
+    padding: 52px var(--side) 22px;
     scroll-padding-inline: var(--side);
     scrollbar-width: thin;
     scrollbar-color: var(--accent) transparent;
@@ -204,7 +205,7 @@
   .projects::-webkit-scrollbar-thumb { background: var(--accent); }
 
   .card {
-    --w: 296px; --h: 400px; --c: var(--accent); --deep: #0b1a1f;
+    --w: 266px; --h: 360px; --c: var(--accent); --deep: #0b1a1f;
     --cut: polygon(
       0 16px, 4px 16px, 4px 8px, 8px 8px, 8px 4px, 16px 4px, 16px 0,
       calc(100% - 16px) 0, calc(100% - 16px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 8px, calc(100% - 4px) 8px, calc(100% - 4px) 16px, 100% 16px,
@@ -217,7 +218,7 @@
   .c-mova { --c: #b7a6e6; --deep: #120d22; }
   .c-malloc { --c: #7fb3b0; --deep: #06171a; }
   .c-iiwi { --c: #cf9aa6; --deep: #1c0f17; }
-  .featured { --w: 346px; --h: 462px; --gold: #d9b45a; --c: var(--gold); --deep: #17130a; }
+  .featured { --w: 312px; --h: 416px; --gold: #d9b45a; --c: var(--gold); --deep: #17130a; }
 
   .stage { position: relative; height: var(--h); }
   .stage > div { position: absolute; inset: 0; }
@@ -240,7 +241,7 @@
 
   .back { background: var(--c); padding: 7px; clip-path: var(--cut); }
   .featured .back { background: var(--ash-grey); }
-  .live .back { transform: rotateY(180deg); }
+  .live .back { inset: calc(var(--h) * -.055) calc(var(--w) * -.055); width: auto; height: auto; transform: rotateY(180deg); }
   .back-in { height: 100%; display: flex; flex-direction: column; background: var(--deep); clip-path: var(--cut); }
   .titlebar {
     display: flex; align-items: center; gap: .45rem;
@@ -273,7 +274,7 @@
   code { color: var(--heading); }
 
   .caption {
-    order: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    order: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem;
     min-height: 4.4rem; padding: 1.3rem 4px 0;
   }
   .caption h3 { font-size: 1.25rem; line-height: 1.3; color: var(--heading);}
@@ -317,7 +318,7 @@
     :root { --wide: 1400px; }
     h1 { --u: 15px; }
   }
-  @media (min-width: 1780px) {
+  @media (min-width: 1620px) {
     .projects { justify-content: center; padding-left: var(--pad); padding-right: var(--pad); scroll-padding-inline: var(--pad); }
   }
   @media (max-width: 1230px) { h1 { --u: 10px; } }
@@ -328,7 +329,7 @@
   @media (max-width: 920px) { h1 { --u: 8px; } }
   @media (max-width: 760px) {
     :root { --pad: 1.2rem; }
-    html { scroll-padding-top: 6rem; }
+    html { scroll-padding-top: 2rem; }
     header { flex-wrap: wrap; gap: .5rem 1rem; padding-top: .7rem; padding-bottom: .4rem; }
     .lang-btn .flag { height: 16px; }
     nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
@@ -344,15 +345,17 @@
     .scroll-ctrl.show { display: none; }
     h2 { font-size: 40px; }
     section.block { padding-top: 5rem; }
-    #proyectos { padding-top: 1.5rem; }
+    #sobre-mi { padding-top: 1.5rem; }
     .about .lead { font-size: 1.1rem; }
-    .projects { gap: 1.6rem; }
-    .card { --w: 284px; --h: 420px; }
-    .featured { --w: 300px; --h: 444px; }
+    .projects { gap: 1.8rem; }
+    .card { --w: 256px; --h: 378px; }
+    .featured { --w: 272px; --h: 400px; }
     .featured .back-body { padding: .9rem .9rem 1rem; }
     .featured .back-body p { font-size: .84rem; line-height: 1.5; }
     .caption { gap: .2rem; }
-    .caption .mark { margin-left: .3rem; }
+    .caption h3 { font-size: 1.1rem; }
+    .caption .mark { margin-left: .2rem; font-size: .65rem; }
+    .maint { font-size: .56rem; }
     .contact-form { padding: 1rem 1.1rem; }
   }
   @media (max-width: 440px) { h1 { --u: 7px; } }
@@ -389,6 +392,31 @@
         <a class="btn main" href="#proyectos" data-i18n="hero.cta">Ver proyectos</a>
         <a class="btn" href="https://github.com/yassin-farkhani" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sobre-mi">
+    <div class="about">
+      <div>
+        <div class="section-head">
+          <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.about">cat sobre-mi.txt</span></span>
+          <h2 data-i18n="about.title">Sobre mí</h2>
+        </div>
+        <p class="lead" data-i18n="about.p1">Estudiante de <strong>último curso de Ingeniería Informática</strong> en la Universidad de Huelva, con mención en Ingeniería del Software.</p>
+        <p data-i18n="about.p2">Me oriento hacia la <strong>ciberseguridad</strong>, apoyándome en una base sólida de desarrollo de software y sistemas Linux.</p>
+        <p data-i18n="about.p3">Mi objetivo es especializarme a través de un máster y de proyectos prácticos como los que verás aquí.</p>
+      </div>
+      <div class="sheet frame-px">
+        <h3 data-i18n="status.title">Estado</h3>
+        <ul class="kv">
+      <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
+      <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
+      <li><span class="k" data-i18n="kv.goal">objetivo</span><span class="fill"></span><span class="v" data-i18n="kv.goal.v">ciberseguridad</span></li>
+      <li><span class="k" data-i18n="kv.seek">busco</span><span class="fill"></span><span class="v" data-i18n="kv.seek.v">prácticas / empleo</span></li>
+      <li><span class="k" data-i18n="kv.es">español</span><span class="fill"></span><span class="v" data-i18n="kv.es.v">nativo</span></li>
+      <li><span class="k" data-i18n="kv.en">inglés</span><span class="fill"></span><span class="v" data-i18n="kv.en.v">C1 certificado</span></li>
+    </ul>
       </div>
     </div>
   </section>
@@ -538,31 +566,6 @@
           </div>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="block" id="sobre-mi">
-    <div class="about">
-      <div>
-        <div class="section-head">
-          <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.about">cat sobre-mi.txt</span></span>
-          <h2 data-i18n="about.title">Sobre mí</h2>
-        </div>
-        <p class="lead" data-i18n="about.p1">Estudiante de <strong>último curso de Ingeniería Informática</strong> en la Universidad de Huelva, con mención en Ingeniería del Software.</p>
-        <p data-i18n="about.p2">Me oriento hacia la <strong>ciberseguridad</strong>, apoyándome en una base sólida de desarrollo de software y sistemas Linux.</p>
-        <p data-i18n="about.p3">Mi objetivo es especializarme a través de un máster y de proyectos prácticos como los que verás aquí.</p>
-      </div>
-      <div class="sheet frame-px">
-        <h3 data-i18n="status.title">Estado</h3>
-        <ul class="kv">
-      <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
-      <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
-      <li><span class="k" data-i18n="kv.goal">objetivo</span><span class="fill"></span><span class="v" data-i18n="kv.goal.v">ciberseguridad</span></li>
-      <li><span class="k" data-i18n="kv.seek">busco</span><span class="fill"></span><span class="v" data-i18n="kv.seek.v">prácticas / empleo</span></li>
-      <li><span class="k" data-i18n="kv.es">español</span><span class="fill"></span><span class="v" data-i18n="kv.es.v">nativo</span></li>
-      <li><span class="k" data-i18n="kv.en">inglés</span><span class="fill"></span><span class="v" data-i18n="kv.en.v">C1 certificado</span></li>
-    </ul>
-      </div>
     </div>
   </section>
 
@@ -744,7 +747,7 @@
   (function () {
     const row = document.getElementById('projects');
     if (!row) return;
-    const PX = 3.6, TAU = Math.PI * 2;
+    const PX = 3.2, GROW = .11, TAU = Math.PI * 2;
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const FONT = {
       A: [14, 17, 31, 17, 17], C: [15, 16, 16, 16, 15], D: [30, 17, 17, 17, 30], E: [31, 16, 30, 16, 31],
@@ -1121,14 +1124,15 @@
     row.classList.add('live');
     list.forEach(build);
     window.addEventListener('resize', () => list.forEach(s => {
-      if (Math.round(s.stage.clientWidth / PX) !== s.w || Math.round(s.stage.clientHeight / PX) !== s.h) build(s);
+      if (Math.round(s.stage.clientWidth / PX) !== s.w || Math.round(s.stage.clientHeight / PX) !== s.h) { build(s); paint(s, performance.now() / 1000); }
     }));
 
     let running = false, before = 0;
     function frame(now) {
       const dt = Math.min(.04, (now - before) / 1000), t = now / 1000;
       before = now;
-      let any = false, slots = 2;
+      let any = false;
+      const due = [];
       for (const s of list) {
         if (!s.seen) continue;
         any = true;
@@ -1145,17 +1149,23 @@
         if (s.open && Math.abs(goal - s.a) < .05 && Math.abs(s.av) < .5) { s.a = goal; s.av = 0; }
         const f = t + s.n * 1.7;
         const ry = s.a + (s.tx * 13 + Math.sin(f * .7) * 3.5) * calm, rx = (-s.ty * 11 + Math.cos(f * .6) * 2) * calm;
-        const rz = s.wz * (Math.abs(s.wz) > .02 ? 1 : 0) + Math.sin(f * .9) * .7 * calm, y = Math.sin(f * 1.1) * 3 * calm;
-        const turn = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${((Math.abs(s.z - 1) < .001 ? 1 : s.z) * (1 - .1 * Math.abs(Math.sin(s.a * Math.PI / 180)))).toFixed(3)})`;
-        s.flipper.style.transform = `perspective(1500px) translateY(${y.toFixed(1)}px) ${turn}`;
-        if (s.frame) s.frame.style.transform = s.flipper.style.transform;
-        s.shade.style.transform = `translate(${(7 - s.tx * 5).toFixed(1)}px, ${(10 + (s.z - 1) * 120).toFixed(1)}px) perspective(1500px) ${turn}`;
-        if (Math.cos(ry * Math.PI / 180) > 0 && now - s.last > s.gap && slots-- > 0) {
-          const c = performance.now();
-          s.last = now;
-          paint(s, t);
-          s.gap += (clamp((performance.now() - c) * 10, 66, 260) - s.gap) * .2;
-        }
+        const rz = s.wz * (Math.abs(s.wz) > .02 ? 1 : 0) + Math.sin(f * .9) * .7 * calm, y = Math.sin(f * 1.1) * 3 * calm - clamp(s.a / 180) * 12;
+        const p = clamp(s.a / 180), size = 1 + GROW * p, back = Math.cos(ry * Math.PI / 180) < 0;
+        const turn = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        const rest = Math.abs(s.z - 1) < .001 ? 1 : s.z;
+        const z = rest * (1 - .1 * Math.abs(Math.sin(s.a * Math.PI / 180))) * size;
+        const lift = `perspective(1500px) translateY(${y.toFixed(1)}px) ${turn}`;
+        s.flipper.style.transform = `${lift} scale(${(back ? z / (1 + GROW) : z).toFixed(4)})`;
+        if (s.frame) s.frame.style.transform = `${lift} scale(${z.toFixed(4)})`;
+        s.shade.style.transform = `translate(${(7 - s.tx * 5).toFixed(1)}px, ${(10 + (s.z - 1) * 120 - p * 12).toFixed(1)}px) perspective(1500px) ${turn} scale(${z.toFixed(4)})`;
+        if (Math.cos(ry * Math.PI / 180) > 0 && now - s.last > s.gap) due.push(s);
+      }
+      due.sort((m, n) => m.last - n.last);
+      for (const s of due.slice(0, 2)) {
+        const c = performance.now();
+        s.last = now;
+        paint(s, t);
+        s.gap += (clamp((performance.now() - c) * 10, 66, 260) - s.gap) * .2;
       }
       running = any;
       if (any) requestAnimationFrame(frame);
