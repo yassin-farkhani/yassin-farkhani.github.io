@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UgI+fXh9Xt6qRw/m7jU8QVG2QRATFAqeSqlMhYtIPzM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0pzOaTQq44T3Gpb8snvGN35GHt3KzLS50TJLWp/c8Ug='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yassin Farkhani · Portfolio</title>
 <meta name="description" id="metaDesc" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
@@ -279,40 +279,7 @@
   }
   .caption h3 { font-size: 1.25rem; line-height: 1.3; color: var(--heading);}
   .caption .mark { margin-left: .5rem; font-size: .75rem; letter-spacing: .1em; color: var(--c); text-shadow: none; white-space: nowrap; }
-  .badge { font-size: .75rem; color: var(--c); }
-
-  .maint {
-    flex: 0 0 auto;
-    display: flex; flex-direction: column;
-    border: 1px solid var(--gold);
-    background: rgba(217,180,90,.05);
-    font-size: .64rem; line-height: 1.2; letter-spacing: .06em;
-    color: var(--gold); text-align: center;
-  }
-  .maint::before, .maint::after {
-    content: ""; display: block; height: 5px; flex: 0 0 auto;
-    background: repeating-linear-gradient(-45deg, var(--gold) 0 6px, var(--ink-black) 6px 12px);
-    background-size: 17px 5px;
-    animation: tape 1.2s linear infinite;
-  }
-  @keyframes tape { to { background-position: 17px 0; } }
-  .maint-body {
-    flex: 1;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding: .25rem .55rem;
-  }
-  .maint .warn { font-size: .8rem; line-height: 1; margin-bottom: .15rem; animation: blink 1.4s steps(1) infinite; }
-  .maint .bar {
-    position: relative; overflow: hidden;
-    width: 100%; height: 4px; margin-top: .3rem;
-    border: 1px solid rgba(217,180,90,.6);
-  }
-  .maint .bar i {
-    position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
-    background: var(--gold);
-    animation: progress 1.8s ease-in-out infinite;
-  }
-  @keyframes progress { to { left: 100%; } }
+  .badge { font-size: .75rem; letter-spacing: 0; color: var(--c); }
 
   @media (min-width: 1500px) {
     :root { --wide: 1400px; }
@@ -353,9 +320,7 @@
     .featured .back-body { padding: .9rem .9rem 1rem; }
     .featured .back-body p { font-size: .84rem; line-height: 1.5; }
     .caption { gap: .2rem; }
-    .caption h3 { font-size: 1.1rem; }
-    .caption .mark { margin-left: .2rem; font-size: .65rem; }
-    .maint { font-size: .56rem; }
+    .caption .mark { margin-left: .3rem; }
     .contact-form { padding: 1rem 1.1rem; }
   }
   @media (max-width: 440px) { h1 { --u: 7px; } }
@@ -439,13 +404,6 @@
           <div>
             <h3>LinuxGuard<b class="mark" data-i18n="lg.star">★ TFG</b></h3>
             <div class="badge" data-i18n="lg.badge"><span class="nw">[ Trabajo Fin de Grado ·</span> <span class="nw">en desarrollo ]</span></div>
-          </div>
-          <div class="maint" role="img" aria-label="En progreso" data-i18n-aria="lg.wip">
-            <div class="maint-body">
-              <span class="warn">⚠</span>
-              <span class="nw" data-i18n="lg.wip.text">EN PROGRESO</span>
-              <div class="bar"><i></i></div>
-            </div>
           </div>
         </div>
         <div class="stage" data-card="linuxguard">
@@ -677,8 +635,6 @@
     'path.linuxguard': '~/projects/linuxguard',
     'lg.star': '★ THESIS',
     'lg.badge': '<span class="nw">[ Bachelor\'s Thesis ·</span> <span class="nw">in development ]</span>',
-    'lg.wip': 'In progress',
-    'lg.wip.text': 'IN PROGRESS',
     'lg.desc': 'Intrusion detection system for Linux, built from scratch. It aims to monitor processes in real time, detect malicious activity and raise severity-ranked alerts, with rules mapped to MITRE ATT&amp;CK.',
     'btn.code': 'View code →',
     'path.keysniffer': '~/projects/keysniffer',
@@ -753,7 +709,7 @@
       A: [14, 17, 31, 17, 17], C: [15, 16, 16, 16, 15], D: [30, 17, 17, 17, 30], E: [31, 16, 30, 16, 31],
       F: [31, 16, 30, 16, 16], G: [15, 16, 19, 17, 15], H: [17, 17, 31, 17, 17], I: [31, 4, 4, 4, 31],
       K: [17, 18, 28, 18, 17], L: [16, 16, 16, 16, 31], M: [17, 27, 21, 17, 17], N: [17, 25, 21, 19, 17],
-      O: [14, 17, 17, 17, 14], R: [30, 17, 30, 18, 17], S: [15, 16, 14, 1, 30], T: [31, 4, 4, 4, 4],
+      O: [14, 17, 17, 17, 14], P: [30, 17, 30, 16, 16], R: [30, 17, 30, 18, 17], S: [15, 16, 14, 1, 30], T: [31, 4, 4, 4, 4],
       U: [17, 17, 17, 17, 14], V: [17, 17, 17, 10, 4], W: [17, 17, 21, 27, 17], X: [17, 10, 4, 10, 17],
       Y: [17, 10, 4, 4, 4], '-': [0, 0, 14, 0, 0]
     };
@@ -850,6 +806,39 @@
           const p = Math.pow(Math.abs(Math.cos(a * 1.5 + t * .28 + s.tx * 1.1)), 26) + .7 * Math.pow(Math.abs(Math.cos(a - t * .2 - s.ty * 1.2 + 1)), 44);
           const k = clamp(q / 34) * (.35 + .65 * (.5 + .5 * Math.sin(q * 1.9)));
           mix(0xfff1c9, step(clamp(p * k * .62), 9));
+        },
+        over(L, t, s) {
+          const G = 0xd9b45a, R = 0xd8434e, K = 0x0a0d12, C = 0x6fd0c8;
+          const x0 = s.w - 20, sign = t % 2 < 1 ? G : R;
+          for (let j = 0; j < 12; j++) { const k = Math.floor(j * .55); L.rect(x0 + 7 - k, 8 + j, k * 2 + 1, 1, sign); }
+          L.rect(x0 + 7, 12, 1, 4, K); L.px(x0 + 7, 17, K);
+          L.outline(K);
+          const q = t % 4.8;
+          s.tear = null;
+          if (q > 3.6) return;
+          const k = q < .5 ? 1 - q / .5 : q > 3.15 ? (q - 3.15) / .45 : q > 1.7 && q < 1.86 ? .3 : 0;
+          const beat = Math.floor(t * 15) % 997, lang = document.documentElement.lang === 'en' ? 'IN PROGRESS' : 'EN PROGRESO';
+          const y0 = s.h - 31, tx = Math.round((s.w - lang.length * 6 + 1) / 2);
+          const lit = (x, j) => {
+            const n = Math.floor((x - tx) / 6), c = (x - tx) - n * 6, f = FONT[lang[n]];
+            return !!f && c < 5 && j > 6 && j < 12 && (f[j - 7] >> (4 - c) & 1) === 1;
+          };
+          if (k) s.tear = new Int8Array(s.h);
+          for (let j = -5; j < 24; j++) {
+            const cut = Math.floor((j + 6) / 3), a = noise(cut + 1, beat), d = k ? Math.round((noise(beat, cut + 3) - .5) * k * 30) : 0;
+            if (k && a > .45) s.tear[y0 + j] = Math.round(d / 3);
+            if (j < 0 || j > 18 || a < k * .85) continue;
+            for (let x = 3; x < s.w - 3; x++) {
+              const u = x - d;
+              if (u < 3 || u >= s.w - 3) continue;
+              let c = 0x150c0e;
+              if (j < 4 || j > 14) c = ((u + j + Math.floor(t * 9)) % 8 + 8) % 8 < 4 ? G : K;
+              else if (lit(u, j)) c = k > .6 ? 0xffffff : G;
+              else if (k && lit(u - 2, j)) c = R;
+              else if (k && lit(u + 2, j)) c = C;
+              L.px(x, y0 + j, c);
+            }
+          }
         }
       },
 
@@ -1043,6 +1032,7 @@
       s.ctx = s.canvas.getContext('2d');
       s.img = s.ctx.createImageData(w, h);
       s.layer = layer(w, h);
+      s.top = s.def.over ? layer(w, h) : null;
       const out = (x, y) => {
         const j = Math.min(y, h - 1 - y), i = Math.min(x, w - 1 - x);
         return j < 0 || i < 0 || (j < 4 && i < CUT[j]);
@@ -1067,19 +1057,22 @@
       def.draw(L, t, s);
       L.outline(0x0a0d12);
       L.outline(0xf4f7f7);
+      const top = s.top;
+      if (top) { top.clear(); def.over(top, t, s); }
       for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
-        const o = i * 4, m = mask[i];
+        const o = i * 4, m = mask[i], e = s.tear ? i - x + clamp(x + s.tear[y], 0, w - 1) : i;
         if (!m) { px[o + 3] = 0; continue; }
         if (m === 1) set(def.edge);
         else if (m === 2) set(0x0a0d12);
-        else if (L.d[i] >= 0) set(L.d[i]);
-        else if (text.d[i] >= 0) set(text.d[i]);
+        else if (L.d[e] >= 0) set(L.d[e]);
+        else if (text.d[e] >= 0) set(text.d[e]);
         else {
           def.bg(x, y, t, s);
           if (x > 1 && y > 2 && L.d[i - 2 * w - 2] >= 0) mix(0x000000, .38);
         }
         s.on = m === 3 && L.d[i] >= 0;
-        if (m !== 2) def.fx(x, y, t, s);
+        if (top && m === 3 && top.d[i] >= 0) set(top.d[i]);
+        else if (m !== 2) def.fx(x, y, t, s);
         if (s.flash > .02) mix(0xffffff, s.flash * .5);
         px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = 255;
       }
