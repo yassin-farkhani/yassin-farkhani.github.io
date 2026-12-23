@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oBegV4beou4rfIvvKN2vVJcauLxnPE5z092mCIyJ7Js='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xIYCLS70r/VGfhGdGt6hM7p800I0SaXvRwknk+xkJlQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; base-uri 'none'; form-action https://formspree.io">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yassin Farkhani · Portfolio</title>
 <meta name="description" id="metaDesc" content="Estudiante de último curso de Ingeniería Informática orientado a la ciberseguridad, con base en desarrollo de software y sistemas Linux.">
@@ -15,6 +15,10 @@
   @font-face {
     font-family: "JetBrains Mono"; font-style: normal; font-weight: 700; font-display: swap;
     src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "YF Pixel"; font-style: normal; font-weight: 400; font-display: block;
+    src: url("fonts/yf-pixel.woff2") format("woff2");
   }
 
   :root {
@@ -30,12 +34,15 @@
     --text:    var(--ash-grey);
     --heading: var(--azure-mist);
     --accent:  var(--lilac-ash);
-    --glow:    0 0 6px rgba(165,153,181,.55), 0 0 18px rgba(165,153,181,.25);
     --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --pixel: "YF Pixel", var(--mono);
+    --wide: 1240px;
+    --pad: 2rem;
+    --side: max(var(--pad), calc((100% - var(--wide)) / 2 + var(--pad)));
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -55,59 +62,41 @@
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--accent); color: var(--ink-black); }
   .nw { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   header {
     position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .7rem 2rem;
-    background: rgba(5,16,20,.92);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(4px);
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: .6rem var(--side);
+    background: var(--ink-black);
+    border-bottom: 4px solid var(--border);
   }
-  .logo {
-    white-space: nowrap;
-    font-weight: 700; font-size: 1.1rem; color: var(--heading);
-    text-shadow: var(--glow);
-  }
+  .logo { white-space: nowrap; font-weight: 700; font-size: 1.05rem; color: var(--heading); margin-right: auto; }
   .logo span { color: var(--accent); }
-  nav { display: flex; gap: .75rem; flex-wrap: wrap; }
-  nav .btn { min-width: max(6.5rem, calc(var(--chars, 0) * (1ch + .06em) + 2rem + 4px)); }
-  nav .lang-btn { min-width: 0; }
-
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 6.5rem;
-    padding: .45rem 1rem;
-    border: 2px solid var(--accent);
-    background: transparent;
-    color: var(--heading);
-    font: inherit; font-size: .85rem; font-weight: 700;
-    letter-spacing: .06em;
-    cursor: pointer;
-    transition: background .12s, color .12s, box-shadow .12s;
-  }
-  .btn:hover, .btn:focus-visible {
-    background: var(--accent); color: var(--ink-black);
-    box-shadow: var(--glow); outline: none;
-  }
-
-  .lang-btn {
-    min-width: 0; padding: .3rem .45rem;
-    position: relative; overflow: hidden;
-  }
+  nav { display: flex; gap: .25rem; }
+  nav a { padding: .4rem .9rem; font-size: .85rem; font-weight: 700; color: var(--heading); text-align: center; }
+  nav a:hover, nav a:focus-visible { background: var(--accent); color: var(--ink-black); outline: none; }
+  .lang-btn { display: block; padding: 5px; border: 0; background: var(--border); cursor: pointer; }
   .lang-btn .flag { display: block; height: 20px; width: auto; filter: saturate(.9); }
-  .lang-btn::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(to bottom, rgba(5,16,20,.22) 0 1px, transparent 1px 3px);
-  }
-  .lang-btn:hover, .lang-btn:focus-visible { background: transparent; }
-  .lang-btn:hover .flag, .lang-btn:focus-visible .flag { filter: saturate(1.1) brightness(1.1); }
+  .lang-btn:hover, .lang-btn:focus-visible { background: var(--accent); outline: none; }
   html[lang="es"] .flag-es, html[lang="en"] .flag-en { display: none; }
 
-  main { max-width: 1240px; margin: 0 auto; padding: 0 2rem 4rem; }
+  .btn {
+    --b: var(--graphite);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 4px; padding: .7rem 1.2rem;
+    border: 0; border-radius: 0;
+    background: var(--b);
+    box-shadow: 0 -4px 0 var(--b), 0 4px 0 color-mix(in srgb, var(--b), #000 45%), -4px 0 0 var(--b), 4px 0 0 var(--b);
+    color: var(--heading);
+    font: inherit; font-size: .85rem; font-weight: 700; letter-spacing: .04em;
+    white-space: nowrap; cursor: pointer;
+  }
+  .btn.main { --b: var(--accent); color: var(--ink-black); }
+  .btn:hover, .btn:focus-visible { --b: var(--azure-mist); color: var(--ink-black); outline: none; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 -4px 0 var(--b), 0 4px 0 var(--b), -4px 0 0 var(--b), 4px 0 0 var(--b); }
 
-  .hero { text-align: center; padding: 4.5rem 0 3.5rem; }
-  .prompt { color: var(--accent); font-size: .95rem; }
+  .prompt { display: block; color: var(--accent); font-size: .95rem; }
   .prompt .path { color: var(--text); }
   .cursor {
     display: inline-block; width: 1ch; height: 1.05em;
@@ -116,73 +105,96 @@
   }
   @keyframes blink { 50% { opacity: 0; } }
 
+  .hero { position: relative; padding: 5.5rem var(--side) 5rem; overflow: hidden; }
+  #field { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .hero > :not(#field) { position: relative; }
   h1 {
-    margin: 1.2rem 0 .8rem;
-    font-size: clamp(2.4rem, 7vw, 4.6rem);
-    font-weight: 400; letter-spacing: .12em;
+    --u: 13px;
+    margin: 1.6rem 0 2.2rem;
+    font-family: var(--pixel); font-weight: 400; font-size: calc(var(--u) * 8); line-height: 1.15; letter-spacing: 0;
     color: var(--heading);
-    text-shadow: 0 0 8px rgba(205,221,221,.45), 0 0 26px rgba(165,153,181,.35);
+    text-shadow: 0 var(--u) 0 #5b5668;
   }
-  .subtitle { color: var(--text); font-size: 1rem; }
+  h1 .word { display: inline-block; white-space: nowrap; }
+  h1 .ch { display: inline-block; animation: deal .45s cubic-bezier(.2,1.5,.5,1) backwards; animation-delay: calc(var(--n) * 35ms + 150ms); }
+  @keyframes deal { from { transform: translateY(calc(var(--u) * 3)); opacity: 0; } }
+  .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .subtitle { color: var(--heading); font-size: 1.1rem; }
   .subtitle b { color: var(--accent); font-weight: 400; }
-  .status {
-    display: inline-flex; align-items: center; gap: .6rem;
-    margin-top: 1.6rem; padding: .35rem .9rem;
-    border: 1px dashed var(--border); font-size: .85rem;
-  }
-  .status .ok { color: var(--accent); font-weight: 700; }
-  .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent); box-shadow: var(--glow);
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse { 50% { opacity: .3; } }
+  .status { display: flex; align-items: baseline; gap: .7rem; margin-top: .6rem; font-size: .9rem; }
+  .status .ok { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .dot { flex: 0 0 8px; height: 8px; background: var(--accent); animation: pulse 2s steps(4) infinite alternate; }
+  @keyframes pulse { to { opacity: .25; } }
+  .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin: 0 -4px; }
 
-  .grid {
-    display: grid; gap: 2rem;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.6rem 1.8rem 1.8rem;
-  }
-  .panel h2, .section-title {
-    font-size: 1.9rem; font-weight: 700; line-height: 1.2;
-    color: var(--heading); text-shadow: var(--glow);
-    margin-bottom: .9rem;
-  }
-  .panel p + p { margin-top: 1rem; }
-  .panel strong { color: var(--heading); font-weight: 700; }
+  section.block { padding: 6.5rem var(--side) 0; }
+  #proyectos { padding: 3rem 0 0; }
+  #proyectos .section-head { padding: 0 var(--side); }
+  h2 { font-family: var(--pixel); font-weight: 400; font-size: 48px; line-height: 1.15; letter-spacing: 0; color: var(--heading); margin-top: .9rem; }
+  .section-head { margin-bottom: 2.2rem; }
+  .section-head.with-ctrl { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 0; }
+  .hint { font-size: .9rem; margin-top: .8rem; }
+  .scroll-ctrl { display: none; gap: .8rem; }
+  .scroll-ctrl.show { display: flex; }
+  .scroll-ctrl .btn { width: 2.4rem; padding: .5rem 0; }
 
-  .links { display: grid; gap: .8rem; margin-top: 1.4rem; }
-  .links .btn { width: 100%; min-width: 0; padding: .75rem .6rem; white-space: nowrap; font-size: .8rem; }
-  .links .row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-
-  .kv { list-style: none; margin-top: 1.2rem; }
-  .kv li { display: flex; gap: .5rem; padding: .25rem 0; }
+  .about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 5rem; align-items: start; }
+  .about p { max-width: 60ch; }
+  .about p + p { margin-top: 1.1rem; }
+  .about .lead { font-size: 1.25rem; line-height: 1.6; color: var(--heading); }
+  .about strong { color: var(--heading); font-weight: 700; }
+  .about .lead strong { color: var(--accent); }
+  .frame-px {
+    margin: 4px; background: var(--panel);
+    box-shadow: 0 -4px 0 var(--border), 0 4px 0 var(--border), -4px 0 0 var(--border), 4px 0 0 var(--border), 12px 14px 0 rgba(0,0,0,.42);
+  }
+  .sheet h3 { font-family: var(--pixel); font-weight: 400; font-size: 24px; line-height: 1; color: var(--heading); background: var(--border); padding: .7rem 1.2rem .6rem; }
+  .kv { list-style: none; padding: 1rem 1.2rem 1.2rem; }
+  .kv li { display: flex; align-items: center; gap: .7rem; padding: .35rem 0; }
   .kv .k { color: var(--accent); white-space: nowrap; }
-  .kv .fill { flex: 1; border-bottom: 1px dotted var(--border); transform: translateY(-.4em); min-width: 1rem; }
+  .kv .fill { flex: 1; height: 4px; min-width: 1rem; background: repeating-linear-gradient(to right, var(--border) 0 4px, transparent 4px 12px); }
   .kv .v { color: var(--heading); text-align: right; }
 
-  section.block { padding-top: 5rem; scroll-margin-top: 4rem; }
-  .section-head { margin-bottom: 1.6rem; }
-  .section-head .prompt { display: block; margin-bottom: .3rem; }
+  .stack { display: grid; }
+  .suit { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem 2rem; align-items: center; padding: 1.5rem 0; }
+  .suit + .suit { background: repeating-linear-gradient(to right, var(--border) 0 4px, transparent 4px 12px) top left / 100% 4px no-repeat; }
+  .suit h3 { display: flex; align-items: center; gap: 1rem; font-family: var(--pixel); font-weight: 400; font-size: 24px; line-height: 1; color: var(--heading); }
+  .suit h3 span { padding-top: 2px; }
+  .suit svg { flex: 0 0 36px; width: 36px; height: 36px; fill: var(--accent); }
+  .suit ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.1rem; }
+  .suit li {
+    margin: 4px; padding: .55rem 1.1rem; background: var(--panel); color: var(--heading);
+    box-shadow: 0 -4px 0 var(--border), 0 4px 0 var(--border), -4px 0 0 var(--border), 4px 0 0 var(--border);
+  }
 
-  .section-head.with-ctrl { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
-  .scroll-ctrl { display: none; gap: .6rem; margin-bottom: .9rem; }
-  .scroll-ctrl.show { display: flex; }
-  .scroll-ctrl .btn { min-width: 0; width: 2.6rem; padding: .35rem 0; }
+  .contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5rem; align-items: start; }
+  .contact .lead { max-width: 38ch; margin-bottom: 1.8rem; }
+  .contact .section-head { margin-bottom: 1.4rem; }
+  .contact-form { position: relative; display: grid; gap: .4rem; padding: 1.4rem 1.6rem 1.2rem; }
+  .contact-form label { color: var(--accent); font-size: .85rem; margin-top: .7rem; }
+  .contact-form label::before { content: "> "; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: .65rem .8rem;
+    background: var(--ink-black); color: var(--heading);
+    border: 4px solid var(--border); border-radius: 0;
+    font: inherit; font-size: 16px; letter-spacing: .02em;
+  }
+  .contact-form textarea { min-height: 9rem; resize: vertical; }
+  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+  .contact-form .btn { justify-self: start; margin-top: 1.4rem; }
+  .contact-form .btn:disabled { opacity: .5; cursor: wait; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-status { min-height: 1.65em; margin-top: .6rem; font-size: .85rem; color: var(--accent); }
+  .form-status.err { color: #c97a7a; }
+
+  footer { margin-top: 7rem; padding: 1.4rem var(--side); border-top: 4px solid var(--border); font-size: .8rem; }
 
   .projects {
-    display: flex; gap: 2rem;
-    overflow-x: auto;
+    display: flex; gap: 2rem; align-items: flex-end;
+    overflow-x: auto; overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    --edge: 20px;
-    padding: var(--edge) var(--edge) 22px;
-    margin: calc(-1 * var(--edge)) calc(-1 * var(--edge)) 0;
-    scroll-padding-inline: var(--edge);
+    padding: 44px var(--side) 22px;
+    scroll-padding-inline: var(--side);
     scrollbar-width: thin;
     scrollbar-color: var(--accent) transparent;
   }
@@ -190,81 +202,87 @@
   .projects::-webkit-scrollbar { height: 8px; }
   .projects::-webkit-scrollbar-track { background: var(--panel); border: 1px solid var(--border); }
   .projects::-webkit-scrollbar-thumb { background: var(--accent); }
-  .projects > * { flex: 0 0 max(300px, calc((100% - 4rem) * .28)); scroll-snap-align: start; }
 
   .card {
+    --w: 296px; --h: 400px; --c: var(--accent); --deep: #0b1a1f;
+    --cut: polygon(
+      0 16px, 4px 16px, 4px 8px, 8px 8px, 8px 4px, 16px 4px, 16px 0,
+      calc(100% - 16px) 0, calc(100% - 16px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 8px, calc(100% - 4px) 8px, calc(100% - 4px) 16px, 100% 16px,
+      100% calc(100% - 16px), calc(100% - 4px) calc(100% - 16px), calc(100% - 4px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 4px), calc(100% - 16px) calc(100% - 4px), calc(100% - 16px) 100%,
+      16px 100%, 16px calc(100% - 4px), 8px calc(100% - 4px), 8px calc(100% - 8px), 4px calc(100% - 8px), 4px calc(100% - 16px), 0 calc(100% - 16px));
+    flex: 0 0 var(--w); min-width: 0; scroll-snap-align: start;
     display: flex; flex-direction: column;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px; overflow: hidden;
-    transition: border-color .15s, transform .15s;
   }
-  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .titlebar {
-    display: flex; align-items: center; gap: .45rem;
-    padding: .55rem 1rem;
-    background: var(--graphite);
-    font-size: .8rem; color: var(--heading);
-  }
-  .titlebar i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ash-grey); }
-  .titlebar span { margin-left: .5rem; opacity: .85; }
-  .card-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
-  .card h3 {
-    font-size: 1.35rem; color: var(--heading); text-shadow: var(--glow);
-    margin-bottom: .2rem;
-  }
-  .badge { font-size: .75rem; color: var(--accent); margin-bottom: .8rem; }
-  .card p { flex: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 1.3rem; }
-  .tag {
-    font-size: .75rem; padding: .1rem .55rem;
-    border: 1px solid var(--border); color: var(--heading);
-  }
-  .tag::before { content: "#"; color: var(--accent); }
-  code { color: var(--heading); }
+  .c-keysniffer { --c: #a599b5; --deep: #15101f; }
+  .c-mova { --c: #b7a6e6; --deep: #120d22; }
+  .c-malloc { --c: #7fb3b0; --deep: #06171a; }
+  .c-iiwi { --c: #cf9aa6; --deep: #1c0f17; }
+  .featured { --w: 346px; --h: 462px; --gold: #d9b45a; --c: var(--gold); --deep: #17130a; }
 
-  .projects > .featured { flex-basis: max(460px, calc((100% - 4rem) * .44)); }
-  .featured {
-    --gold: #d9b45a;
-    position: relative;
-    display: flex;
-    border-radius: 16px;
-    transition: transform .15s, box-shadow .15s;
-  }
-  .featured::before {
-    content: "";
-    position: absolute; inset: -2px;
-    border-radius: 16px;
+  .stage { position: relative; height: var(--h); }
+  .stage > div { position: absolute; inset: 0; }
+  .live .stage > div { will-change: transform; }
+  .shade { background: rgba(0,0,0,.42); clip-path: var(--cut); }
+  .stage > .frame {
+    inset: -4px; clip-path: var(--cut); opacity: 0; transition: opacity .15s;
     background: linear-gradient(120deg, #a8791f, #f3d98b 25%, #b8892d 45%, #f7e3a1 65%, #a8791f 85%, #e9c873);
     background-size: 300% 300%;
-    opacity: 0;
-    transition: opacity .15s;
     animation: gold-shift 8s ease-in-out infinite;
   }
   @keyframes gold-shift { 50% { background-position: 100% 50%; } }
-  .featured:hover { transform: translateY(-3px); box-shadow: 0 0 14px rgba(217,180,90,.3); }
-  .featured:hover::before { opacity: 1; }
-  .featured .card { position: relative; flex: 1; }
-  .featured .card:hover { transform: none; }
-  .featured:hover .card { border-color: transparent; }
-  .featured .titlebar { background: linear-gradient(90deg, #3a3423, var(--graphite)); }
-  .featured .star { margin-left: auto; color: var(--gold); letter-spacing: .1em; font-size: .75rem; }
-  .featured .card-body { padding: 1.6rem 1.8rem 1.8rem; }
-  .featured h3 { font-size: 1.6rem; text-shadow: 0 0 8px rgba(217,180,90,.45), 0 0 22px rgba(217,180,90,.2); }
-  .featured .badge { color: var(--gold); }
-  .featured .tag::before { color: var(--gold); }
-  .featured .btn { border-color: var(--gold); }
-  .featured .btn:hover, .featured .btn:focus-visible { background: var(--gold); box-shadow: 0 0 10px rgba(217,180,90,.5); }
-  .card-top {
-    display: flex; justify-content: space-between; align-items: stretch;
-    gap: 1rem; margin-bottom: .8rem;
+  .stage:hover > .frame { opacity: 1; }
+  .flipper { transform-style: preserve-3d; }
+  .face, .back { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .face { display: none; border: 0; padding: 0; background: none; cursor: pointer; outline: none; }
+  .live .face { display: block; }
+  .face canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .card:has(.face:focus-visible) .stage { outline: 2px dashed var(--c); outline-offset: 8px; }
+
+  .back { background: var(--c); padding: 7px; clip-path: var(--cut); }
+  .featured .back { background: var(--ash-grey); }
+  .live .back { transform: rotateY(180deg); }
+  .back-in { height: 100%; display: flex; flex-direction: column; background: var(--deep); clip-path: var(--cut); }
+  .titlebar {
+    display: flex; align-items: center; gap: .45rem;
+    min-height: 2.1rem; padding: .1rem .4rem .1rem .9rem;
+    background: var(--graphite);
+    font-size: .8rem; color: var(--heading);
   }
-  .card-top .badge { margin-bottom: 0; }
+  .titlebar i { width: 8px; height: 8px; border: 2px solid var(--c); }
+  .titlebar span { margin-left: .2rem; opacity: .85; white-space: nowrap; font-size: .75rem; letter-spacing: 0; }
+  .flip-back {
+    display: none; margin-left: auto; width: 2rem; height: 1.8rem;
+    border: 0; background: transparent; color: var(--c);
+    font: inherit; font-size: 1.2rem; font-weight: 700; line-height: 1; cursor: pointer;
+  }
+  .live .flip-back { display: block; }
+  .flip-back:hover, .flip-back:focus-visible { background: var(--c); color: var(--ink-black); outline: none; }
+  .back-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: .7rem .8rem .75rem; }
+  .back-body p { flex: 1 0 auto; font-size: .8rem; line-height: 1.5; letter-spacing: 0; }
+  .featured .tags { margin: .9rem 0; }
+  .featured .back-body { padding: 1.2rem 1.2rem 1.3rem; }
+  .featured .back-body p { font-size: .9rem; line-height: 1.6; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 .55rem; }
+  .tag {
+    font-size: .75rem; padding: .1rem .5rem;
+    border: 1px solid var(--border); color: var(--heading);
+  }
+  .tag::before { content: "#"; color: var(--c); }
+  .back .btn { --b: var(--c); color: var(--ink-black); padding: .35rem 1rem; }
+  .back .btn:hover, .back .btn:focus-visible { --b: var(--azure-mist); }
+  code { color: var(--heading); }
+
+  .caption {
+    order: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    min-height: 4.4rem; padding: 1.3rem 4px 0;
+  }
+  .caption h3 { font-size: 1.25rem; line-height: 1.3; color: var(--heading);}
+  .caption .mark { margin-left: .5rem; font-size: .75rem; letter-spacing: .1em; color: var(--c); text-shadow: none; white-space: nowrap; }
+  .badge { font-size: .75rem; color: var(--c); }
 
   .maint {
     flex: 0 0 auto;
     display: flex; flex-direction: column;
-    margin-right: calc(1rem - 1.8rem);
     border: 1px solid var(--gold);
     background: rgba(217,180,90,.05);
     font-size: .64rem; line-height: 1.2; letter-spacing: .06em;
@@ -295,64 +313,50 @@
   }
   @keyframes progress { to { left: 100%; } }
 
-  .stack { display: grid; gap: 2rem; grid-template-columns: repeat(4, 1fr); }
-  .stack .panel h3 { color: var(--accent); font-size: .95rem; margin-bottom: .8rem; letter-spacing: .08em; }
-  .stack ul { list-style: none; }
-  .stack li::before { content: "> "; color: var(--accent); }
-
-  .contact { text-align: center; }
-  .contact p { max-width: 560px; margin: 0 auto 1.6rem; }
-  .contact .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .contact .btn { min-width: 11rem; padding: .75rem 1.2rem; }
-  .contact-form { max-width: 560px; margin: 0 auto 2rem; text-align: left; display: grid; gap: .4rem; }
-  .contact-form label { color: var(--accent); font-size: .85rem; margin-top: .6rem; }
-  .contact-form label::before { content: "> "; }
-  .contact-form input, .contact-form textarea {
-    width: 100%; padding: .65rem .8rem;
-    background: var(--panel); color: var(--heading);
-    border: 1px solid var(--border); border-radius: 0;
-    font: inherit; font-size: 16px; letter-spacing: .02em;
+  @media (min-width: 1500px) {
+    :root { --wide: 1400px; }
+    h1 { --u: 15px; }
   }
-  .contact-form textarea { min-height: 9rem; resize: vertical; }
-  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--glow); }
-  .contact-form .btn { justify-self: center; margin-top: 1.2rem; }
-  .contact-form .btn:disabled { opacity: .5; cursor: wait; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .form-status { min-height: 1.65em; text-align: center; font-size: .85rem; color: var(--accent); }
-  .form-status.err { color: #c97a7a; }
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.4rem 2rem; text-align: center;
-    font-size: .8rem; color: var(--text); opacity: .8;
+  @media (min-width: 1780px) {
+    .projects { justify-content: center; padding-left: var(--pad); padding-right: var(--pad); scroll-padding-inline: var(--pad); }
   }
-
-  @media (max-width: 920px) {
-    header { flex-direction: column; padding: .8rem 1rem; }
-    nav { justify-content: center; }
-  }
+  @media (max-width: 1230px) { h1 { --u: 10px; } }
   @media (max-width: 1000px) {
-    .grid { grid-template-columns: 1fr 1fr; }
-    .grid > :last-child { grid-column: 1 / -1; }
-    .stack { grid-template-columns: 1fr 1fr; }
+    .about, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+    .suit { grid-template-columns: 1fr; }
   }
-  @media (max-width: 680px) {
-    header { flex-direction: column; padding: .8rem 1rem; }
-    nav { justify-content: center; gap: .4rem; flex-wrap: nowrap; }
-    .btn { min-width: 0; }
-    nav .btn { padding: .4rem .5rem; font-size: .76rem; letter-spacing: .02em; min-width: calc(var(--chars, 0) * (1ch + .02em) + 1rem + 4px); }
-    nav .lang-btn { padding: .3rem .4rem; }
-    .lang-btn .flag { height: 17px; }
-    main { padding: 0 1.1rem 3rem; }
-    .grid, .stack { grid-template-columns: 1fr; }
-    .projects { --edge: 14px; }
-    .projects > * { flex-basis: 82vw; }
-    .projects > .featured { flex-basis: 88vw; }
-    .featured .card-body { padding: 1.4rem 1.3rem 1.6rem; }
-    .maint { margin-right: calc(1rem - 1.3rem); }
-    .hero { padding: 3rem 0 2.5rem; }
-    h1 { letter-spacing: .06em; }
+  @media (max-width: 920px) { h1 { --u: 8px; } }
+  @media (max-width: 760px) {
+    :root { --pad: 1.2rem; }
+    html { scroll-padding-top: 6rem; }
+    header { flex-wrap: wrap; gap: .5rem 1rem; padding-top: .7rem; padding-bottom: .4rem; }
+    .lang-btn .flag { height: 16px; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+    nav a { flex: 1 1 auto; padding: .35rem .2rem; font-size: .8rem; letter-spacing: 0; }
+    .hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    h1 { --u: 9px; margin: 1.2rem 0 1.6rem; }
+    h1 .word { display: block; }
+    .subtitle { font-size: 1rem; }
+    .hero-foot > * { width: 100%; }
+    .actions { margin: 0; }
+    .actions .btn { flex: 1; }
+    .actions .main { flex-basis: calc(100% - 8px); }
+    .scroll-ctrl.show { display: none; }
+    h2 { font-size: 40px; }
+    section.block { padding-top: 5rem; }
+    #proyectos { padding-top: 1.5rem; }
+    .about .lead { font-size: 1.1rem; }
+    .projects { gap: 1.6rem; }
+    .card { --w: 284px; --h: 420px; }
+    .featured { --w: 300px; --h: 444px; }
+    .featured .back-body { padding: .9rem .9rem 1rem; }
+    .featured .back-body p { font-size: .84rem; line-height: 1.5; }
+    .caption { gap: .2rem; }
+    .caption .mark { margin-left: .3rem; }
+    .contact-form { padding: 1rem 1.1rem; }
   }
+  @media (max-width: 440px) { h1 { --u: 7px; } }
+  @media (max-width: 350px) { h1 { --u: 6px; } }
 </style>
 </head>
 <body>
@@ -360,154 +364,235 @@
 <header>
   <a class="logo" href="#inicio">&gt;_ yassin-farkhani<span>.dev</span></a>
   <nav>
-    <a class="btn" href="#inicio" data-i18n="nav.home" style="--chars:6">Inicio</a>
-    <a class="btn" href="#proyectos" data-i18n="nav.projects" style="--chars:9">Proyectos</a>
-    <a class="btn" href="#stack">Stack</a>
-    <a class="btn" href="#contacto" data-i18n="nav.contact" style="--chars:8">Contacto</a>
-    <button class="btn lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="Switch to English">
-      <svg class="flag flag-en" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#cddddd"/><rect x="1" y="0" width="3" height="1" fill="#b5434f"/><rect x="4" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="0" width="1" height="1" fill="#cddddd"/><rect x="11" y="0" width="2" height="1" fill="#b5434f"/><rect x="13" y="0" width="1" height="1" fill="#cddddd"/><rect x="14" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="0" width="3" height="1" fill="#b5434f"/><rect x="23" y="0" width="1" height="1" fill="#cddddd"/><rect x="0" y="1" width="3" height="1" fill="#cddddd"/><rect x="3" y="1" width="3" height="1" fill="#b5434f"/><rect x="6" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="1" width="1" height="1" fill="#cddddd"/><rect x="11" y="1" width="2" height="1" fill="#b5434f"/><rect x="13" y="1" width="1" height="1" fill="#cddddd"/><rect x="14" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="1" width="3" height="1" fill="#b5434f"/><rect x="21" y="1" width="3" height="1" fill="#cddddd"/><rect x="0" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="2" width="3" height="1" fill="#cddddd"/><rect x="5" y="2" width="3" height="1" fill="#b5434f"/><rect x="8" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="2" width="1" height="1" fill="#cddddd"/><rect x="11" y="2" width="2" height="1" fill="#b5434f"/><rect x="13" y="2" width="1" height="1" fill="#cddddd"/><rect x="14" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="2" width="3" height="1" fill="#b5434f"/><rect x="19" y="2" width="3" height="1" fill="#cddddd"/><rect x="22" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="3" width="3" height="1" fill="#cddddd"/><rect x="7" y="3" width="3" height="1" fill="#b5434f"/><rect x="10" y="3" width="1" height="1" fill="#cddddd"/><rect x="11" y="3" width="2" height="1" fill="#b5434f"/><rect x="13" y="3" width="1" height="1" fill="#cddddd"/><rect x="14" y="3" width="3" height="1" fill="#b5434f"/><rect x="17" y="3" width="3" height="1" fill="#cddddd"/><rect x="20" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="4" width="11" height="1" fill="#cddddd"/><rect x="11" y="4" width="2" height="1" fill="#b5434f"/><rect x="13" y="4" width="11" height="1" fill="#cddddd"/><rect x="0" y="5" width="24" height="1" fill="#b5434f"/><rect x="0" y="6" width="24" height="1" fill="#b5434f"/><rect x="0" y="7" width="11" height="1" fill="#cddddd"/><rect x="11" y="7" width="2" height="1" fill="#b5434f"/><rect x="13" y="7" width="11" height="1" fill="#cddddd"/><rect x="0" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="8" width="3" height="1" fill="#cddddd"/><rect x="7" y="8" width="3" height="1" fill="#b5434f"/><rect x="10" y="8" width="1" height="1" fill="#cddddd"/><rect x="11" y="8" width="2" height="1" fill="#b5434f"/><rect x="13" y="8" width="1" height="1" fill="#cddddd"/><rect x="14" y="8" width="3" height="1" fill="#b5434f"/><rect x="17" y="8" width="3" height="1" fill="#cddddd"/><rect x="20" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="9" width="3" height="1" fill="#cddddd"/><rect x="5" y="9" width="3" height="1" fill="#b5434f"/><rect x="8" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="9" width="1" height="1" fill="#cddddd"/><rect x="11" y="9" width="2" height="1" fill="#b5434f"/><rect x="13" y="9" width="1" height="1" fill="#cddddd"/><rect x="14" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="9" width="3" height="1" fill="#b5434f"/><rect x="19" y="9" width="3" height="1" fill="#cddddd"/><rect x="22" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="10" width="3" height="1" fill="#cddddd"/><rect x="3" y="10" width="3" height="1" fill="#b5434f"/><rect x="6" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="10" width="1" height="1" fill="#cddddd"/><rect x="11" y="10" width="2" height="1" fill="#b5434f"/><rect x="13" y="10" width="1" height="1" fill="#cddddd"/><rect x="14" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="10" width="3" height="1" fill="#b5434f"/><rect x="21" y="10" width="3" height="1" fill="#cddddd"/><rect x="0" y="11" width="1" height="1" fill="#cddddd"/><rect x="1" y="11" width="3" height="1" fill="#b5434f"/><rect x="4" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="11" width="1" height="1" fill="#cddddd"/><rect x="11" y="11" width="2" height="1" fill="#b5434f"/><rect x="13" y="11" width="1" height="1" fill="#cddddd"/><rect x="14" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="11" width="3" height="1" fill="#b5434f"/><rect x="23" y="11" width="1" height="1" fill="#cddddd"/></svg>
-      <svg class="flag flag-es" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="24" height="1" fill="#a8343a"/><rect x="0" y="1" width="24" height="1" fill="#a8343a"/><rect x="0" y="2" width="24" height="1" fill="#a8343a"/><rect x="0" y="3" width="24" height="1" fill="#d9b45a"/><rect x="0" y="4" width="24" height="1" fill="#d9b45a"/><rect x="0" y="5" width="24" height="1" fill="#d9b45a"/><rect x="0" y="6" width="24" height="1" fill="#d9b45a"/><rect x="0" y="7" width="24" height="1" fill="#d9b45a"/><rect x="0" y="8" width="24" height="1" fill="#d9b45a"/><rect x="0" y="9" width="24" height="1" fill="#a8343a"/><rect x="0" y="10" width="24" height="1" fill="#a8343a"/><rect x="0" y="11" width="24" height="1" fill="#a8343a"/></svg>
-    </button>
+    <a href="#inicio" data-i18n="nav.home">Inicio</a>
+    <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a href="#stack">Stack</a>
+    <a href="#contacto" data-i18n="nav.contact">Contacto</a>
   </nav>
+  <button class="lang-btn" type="button" id="langBtn" aria-label="Switch to English" title="Switch to English">
+    <svg class="flag flag-en" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#cddddd"/><rect x="1" y="0" width="3" height="1" fill="#b5434f"/><rect x="4" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="0" width="1" height="1" fill="#cddddd"/><rect x="11" y="0" width="2" height="1" fill="#b5434f"/><rect x="13" y="0" width="1" height="1" fill="#cddddd"/><rect x="14" y="0" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="0" width="3" height="1" fill="#b5434f"/><rect x="23" y="0" width="1" height="1" fill="#cddddd"/><rect x="0" y="1" width="3" height="1" fill="#cddddd"/><rect x="3" y="1" width="3" height="1" fill="#b5434f"/><rect x="6" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="1" width="1" height="1" fill="#cddddd"/><rect x="11" y="1" width="2" height="1" fill="#b5434f"/><rect x="13" y="1" width="1" height="1" fill="#cddddd"/><rect x="14" y="1" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="1" width="3" height="1" fill="#b5434f"/><rect x="21" y="1" width="3" height="1" fill="#cddddd"/><rect x="0" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="2" width="3" height="1" fill="#cddddd"/><rect x="5" y="2" width="3" height="1" fill="#b5434f"/><rect x="8" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="2" width="1" height="1" fill="#cddddd"/><rect x="11" y="2" width="2" height="1" fill="#b5434f"/><rect x="13" y="2" width="1" height="1" fill="#cddddd"/><rect x="14" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="2" width="3" height="1" fill="#b5434f"/><rect x="19" y="2" width="3" height="1" fill="#cddddd"/><rect x="22" y="2" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="3" width="3" height="1" fill="#cddddd"/><rect x="7" y="3" width="3" height="1" fill="#b5434f"/><rect x="10" y="3" width="1" height="1" fill="#cddddd"/><rect x="11" y="3" width="2" height="1" fill="#b5434f"/><rect x="13" y="3" width="1" height="1" fill="#cddddd"/><rect x="14" y="3" width="3" height="1" fill="#b5434f"/><rect x="17" y="3" width="3" height="1" fill="#cddddd"/><rect x="20" y="3" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="4" width="11" height="1" fill="#cddddd"/><rect x="11" y="4" width="2" height="1" fill="#b5434f"/><rect x="13" y="4" width="11" height="1" fill="#cddddd"/><rect x="0" y="5" width="24" height="1" fill="#b5434f"/><rect x="0" y="6" width="24" height="1" fill="#b5434f"/><rect x="0" y="7" width="11" height="1" fill="#cddddd"/><rect x="11" y="7" width="2" height="1" fill="#b5434f"/><rect x="13" y="7" width="11" height="1" fill="#cddddd"/><rect x="0" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="4" y="8" width="3" height="1" fill="#cddddd"/><rect x="7" y="8" width="3" height="1" fill="#b5434f"/><rect x="10" y="8" width="1" height="1" fill="#cddddd"/><rect x="11" y="8" width="2" height="1" fill="#b5434f"/><rect x="13" y="8" width="1" height="1" fill="#cddddd"/><rect x="14" y="8" width="3" height="1" fill="#b5434f"/><rect x="17" y="8" width="3" height="1" fill="#cddddd"/><rect x="20" y="8" width="4" height="1" fill="#2b3f6e"/><rect x="0" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="2" y="9" width="3" height="1" fill="#cddddd"/><rect x="5" y="9" width="3" height="1" fill="#b5434f"/><rect x="8" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="10" y="9" width="1" height="1" fill="#cddddd"/><rect x="11" y="9" width="2" height="1" fill="#b5434f"/><rect x="13" y="9" width="1" height="1" fill="#cddddd"/><rect x="14" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="16" y="9" width="3" height="1" fill="#b5434f"/><rect x="19" y="9" width="3" height="1" fill="#cddddd"/><rect x="22" y="9" width="2" height="1" fill="#2b3f6e"/><rect x="0" y="10" width="3" height="1" fill="#cddddd"/><rect x="3" y="10" width="3" height="1" fill="#b5434f"/><rect x="6" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="10" y="10" width="1" height="1" fill="#cddddd"/><rect x="11" y="10" width="2" height="1" fill="#b5434f"/><rect x="13" y="10" width="1" height="1" fill="#cddddd"/><rect x="14" y="10" width="4" height="1" fill="#2b3f6e"/><rect x="18" y="10" width="3" height="1" fill="#b5434f"/><rect x="21" y="10" width="3" height="1" fill="#cddddd"/><rect x="0" y="11" width="1" height="1" fill="#cddddd"/><rect x="1" y="11" width="3" height="1" fill="#b5434f"/><rect x="4" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="10" y="11" width="1" height="1" fill="#cddddd"/><rect x="11" y="11" width="2" height="1" fill="#b5434f"/><rect x="13" y="11" width="1" height="1" fill="#cddddd"/><rect x="14" y="11" width="6" height="1" fill="#2b3f6e"/><rect x="20" y="11" width="3" height="1" fill="#b5434f"/><rect x="23" y="11" width="1" height="1" fill="#cddddd"/></svg>
+    <svg class="flag flag-es" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="24" height="1" fill="#a8343a"/><rect x="0" y="1" width="24" height="1" fill="#a8343a"/><rect x="0" y="2" width="24" height="1" fill="#a8343a"/><rect x="0" y="3" width="24" height="1" fill="#d9b45a"/><rect x="0" y="4" width="24" height="1" fill="#d9b45a"/><rect x="0" y="5" width="24" height="1" fill="#d9b45a"/><rect x="0" y="6" width="24" height="1" fill="#d9b45a"/><rect x="0" y="7" width="24" height="1" fill="#d9b45a"/><rect x="0" y="8" width="24" height="1" fill="#d9b45a"/><rect x="0" y="9" width="24" height="1" fill="#a8343a"/><rect x="0" y="10" width="24" height="1" fill="#a8343a"/><rect x="0" y="11" width="24" height="1" fill="#a8343a"/></svg>
+  </button>
 </header>
 
 <main>
   <section class="hero" id="inicio">
+    <canvas id="field" aria-hidden="true"></canvas>
     <div class="prompt">yassin@huelva:<span class="path">~</span>$ <span id="typed" data-text="whoami">whoami</span><span class="cursor"></span></div>
     <h1>Yassin Farkhani</h1>
-    <p class="subtitle" data-i18n="hero.subtitle">Ingeniería Informática <b>//</b> Ciberseguridad <b>//</b> Sistemas Linux</p>
-    <div class="status"><span class="dot"></span><span><span class="ok">[ OK ]</span> <span data-i18n="hero.status">Abierto a prácticas y oportunidades de empleo</span></span></div>
-  </section>
-
-  <div class="grid">
-    <article class="panel">
-      <h2 data-i18n="about.title">Sobre mí</h2>
-      <p data-i18n="about.p1">Estudiante de <strong>último curso de Ingeniería Informática</strong> en la Universidad de Huelva, con mención en Ingeniería del Software.</p>
-      <p data-i18n="about.p2">Me oriento hacia la <strong>ciberseguridad</strong>, apoyándome en una base sólida de desarrollo de software y sistemas Linux.</p>
-      <p data-i18n="about.p3">Mi objetivo es especializarme a través de un máster y de proyectos prácticos como los que verás aquí.</p>
-    </article>
-
-    <article class="panel">
-      <h2 data-i18n="links.title">Enlaces</h2>
-      <div class="links">
+    <div class="hero-foot">
+      <div>
+        <p class="subtitle" data-i18n="hero.subtitle">Ingeniería Informática <b>//</b> Ciberseguridad <b>//</b> Sistemas Linux</p>
+        <p class="status"><span class="dot"></span><span><span class="ok">[ OK ]</span> <span data-i18n="hero.status">Abierto a prácticas y oportunidades de empleo</span></span></p>
+      </div>
+      <div class="actions">
+        <a class="btn main" href="#proyectos" data-i18n="hero.cta">Ver proyectos</a>
         <a class="btn" href="https://github.com/yassin-farkhani" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
-        <div class="row">
-          <a class="btn" href="https://github.com/yassin-farkhani/linuxguard" target="_blank" rel="noopener">LinuxGuard</a>
-          <a class="btn" href="https://github.com/yassin-farkhani/keysniffer" target="_blank" rel="noopener">Keysniffer</a>
-        </div>
-        <div class="row">
-          <a class="btn" href="https://github.com/yassin-farkhani/custom-malloc" target="_blank" rel="noopener">custom-malloc</a>
-          <a class="btn" href="#proyectos" data-i18n="links.all">Ver todos</a>
-        </div>
       </div>
-    </article>
-
-    <article class="panel">
-      <h2 data-i18n="status.title">Estado</h2>
-      <ul class="kv">
-        <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
-        <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
-        <li><span class="k" data-i18n="kv.goal">objetivo</span><span class="fill"></span><span class="v" data-i18n="kv.goal.v">ciberseguridad</span></li>
-        <li><span class="k" data-i18n="kv.seek">busco</span><span class="fill"></span><span class="v" data-i18n="kv.seek.v">prácticas / empleo</span></li>
-        <li><span class="k" data-i18n="kv.es">español</span><span class="fill"></span><span class="v" data-i18n="kv.es.v">nativo</span></li>
-        <li><span class="k" data-i18n="kv.en">inglés</span><span class="fill"></span><span class="v" data-i18n="kv.en.v">C1 certificado</span></li>
-      </ul>
-    </article>
-  </div>
+    </div>
+  </section>
 
   <section class="block" id="proyectos">
     <div class="section-head with-ctrl">
       <div>
         <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.projects">ls ~/proyectos</span></span>
-        <h2 class="section-title" data-i18n="nav.projects">Proyectos</h2>
+        <h2 data-i18n="nav.projects">Proyectos</h2>
+        <p class="hint" data-i18n="cards.hint">Pulsa una carta para darle la vuelta.</p>
       </div>
       <div class="scroll-ctrl" id="scrollCtrl">
         <button class="btn" type="button" data-dir="-1" aria-label="Proyectos anteriores" data-i18n-aria="aria.prev">&lt;</button>
         <button class="btn" type="button" data-dir="1" aria-label="Más proyectos" data-i18n-aria="aria.next">&gt;</button>
       </div>
     </div>
-
     <div class="projects" id="projects" tabindex="0" role="region" aria-label="Proyectos" data-i18n-aria="aria.projects">
-      <div class="featured">
-        <article class="card">
-          <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.linuxguard">~/proyectos/linuxguard</span><b class="star" data-i18n="lg.star">★ TFG</b></div>
-          <div class="card-body">
-            <div class="card-top">
-              <div>
-                <h3>LinuxGuard</h3>
-                <div class="badge" data-i18n="lg.badge"><span class="nw">[ Trabajo Fin de Grado ·</span> <span class="nw">en desarrollo ]</span></div>
-              </div>
-              <div class="maint" role="img" aria-label="En progreso" data-i18n-aria="lg.wip">
-                <div class="maint-body">
-                  <span class="warn">⚠</span>
-                  <span class="nw" data-i18n="lg.wip.text">EN PROGRESO</span>
-                  <div class="bar"><i></i></div>
+      <article class="card featured">
+        <div class="caption">
+          <div>
+            <h3>LinuxGuard<b class="mark" data-i18n="lg.star">★ TFG</b></h3>
+            <div class="badge" data-i18n="lg.badge"><span class="nw">[ Trabajo Fin de Grado ·</span> <span class="nw">en desarrollo ]</span></div>
+          </div>
+          <div class="maint" role="img" aria-label="En progreso" data-i18n-aria="lg.wip">
+            <div class="maint-body">
+              <span class="warn">⚠</span>
+              <span class="nw" data-i18n="lg.wip.text">EN PROGRESO</span>
+              <div class="bar"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage" data-card="linuxguard">
+          <div class="shade"></div>
+          <div class="frame"></div>
+          <div class="flipper">
+            <button class="face" type="button" aria-label="Ver la descripción de LinuxGuard" data-i18n-aria="aria.linuxguard"><canvas aria-hidden="true"></canvas></button>
+            <div class="back">
+              <div class="back-in">
+                <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.linuxguard">~/proyectos/linuxguard</span><button class="flip-back" type="button" aria-label="Volver a la cara de la carta" data-i18n-aria="aria.flip">×</button></div>
+                <div class="back-body">
+                  <p data-i18n="lg.desc">Sistema de detección de intrusiones para Linux, desarrollado desde cero. Su objetivo es monitorizar procesos en tiempo real, detectar actividad maliciosa y generar alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
+                  <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">LinuxAudit</span><span class="tag">ptrace</span><span class="tag">MITRE-ATT&amp;CK</span></div>
+                  <a class="btn" href="https://github.com/yassin-farkhani/linuxguard" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
                 </div>
               </div>
             </div>
-            <p data-i18n="lg.desc">Sistema de detección de intrusiones para Linux, desarrollado desde cero. Su objetivo es monitorizar procesos en tiempo real, detectar actividad maliciosa y generar alertas por severidad, con reglas alineadas con MITRE ATT&amp;CK.</p>
-            <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">LinuxAudit</span><span class="tag">ptrace</span><span class="tag">MITRE-ATT&amp;CK</span></div>
-            <a class="btn" href="https://github.com/yassin-farkhani/linuxguard" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
           </div>
-        </article>
+        </div>
+      </article>
+
+      <article class="card c-keysniffer">
+        <div class="caption">
+          <div>
+            <h3>Keysniffer</h3>
+            <div class="badge" data-i18n="keysniffer.badge">[ seguridad ]</div>
+          </div>
+        </div>
+        <div class="stage" data-card="keysniffer">
+          <div class="shade"></div>
+          <div class="flipper">
+            <button class="face" type="button" aria-label="Ver la descripción de Keysniffer" data-i18n-aria="aria.keysniffer"><canvas aria-hidden="true"></canvas></button>
+            <div class="back">
+              <div class="back-in">
+                <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.keysniffer">~/proyectos/keysniffer</span><button class="flip-back" type="button" aria-label="Volver a la cara de la carta" data-i18n-aria="aria.flip">×</button></div>
+                <div class="back-body">
+                  <p data-i18n="keysniffer.desc">Herramienta de línea de comandos que detecta secretos filtrados, como claves de API, tokens y claves privadas, en los archivos, el historial de Git y los cambios preparados para commit. Instala un hook de pre-commit, indica cómo resolver cada hallazgo y genera informes en texto, JSON y SARIF.</p>
+                  <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">DevSecOps</span><span class="tag">pytest</span></div>
+                  <a class="btn" href="https://github.com/yassin-farkhani/keysniffer" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-mova">
+        <div class="caption">
+          <div>
+            <h3>Mova<b class="mark">PERSONAL</b></h3>
+            <div class="badge" data-i18n="mova.badge"><span class="nw">[ app de escritorio ·</span> <span class="nw">publicada ]</span></div>
+          </div>
+        </div>
+        <div class="stage" data-card="mova">
+          <div class="shade"></div>
+          <div class="flipper">
+            <button class="face" type="button" aria-label="Ver la descripción de Mova" data-i18n-aria="aria.mova"><canvas aria-hidden="true"></canvas></button>
+            <div class="back">
+              <div class="back-in">
+                <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.mova">~/proyectos/mova</span><button class="flip-back" type="button" aria-label="Volver a la cara de la carta" data-i18n-aria="aria.flip">×</button></div>
+                <div class="back-body">
+                  <p data-i18n="mova.desc">Biblioteca y reproductor de películas y series para Windows, creada para uso personal. Lee los vídeos de una carpeta local, los agrupa por sagas y temporadas, obtiene carátulas y datos de TMDB y guarda el progreso de reproducción.</p>
+                  <div class="tags"><span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">Svelte</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">libmpv</span></div>
+                  <a class="btn" href="https://github.com/yassin-farkhani/mova" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-malloc">
+        <div class="caption">
+          <div>
+            <h3>custom-malloc</h3>
+            <div class="badge" data-i18n="malloc.badge">[ bajo nivel ]</div>
+          </div>
+        </div>
+        <div class="stage" data-card="malloc">
+          <div class="shade"></div>
+          <div class="flipper">
+            <button class="face" type="button" aria-label="Ver la descripción de custom-malloc" data-i18n-aria="aria.malloc"><canvas aria-hidden="true"></canvas></button>
+            <div class="back">
+              <div class="back-in">
+                <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.malloc">~/proyectos/custom-malloc</span><button class="flip-back" type="button" aria-label="Volver a la cara de la carta" data-i18n-aria="aria.flip">×</button></div>
+                <div class="back-body">
+                  <p data-i18n="malloc.desc">Implementación propia de <code>malloc</code> y <code>free</code> sobre <code>sbrk</code>, con alineación de memoria, división de bloques y fusión de bloques libres para reducir la fragmentación.</p>
+                  <div class="tags"><span class="tag">C++</span><span class="tag">Make</span></div>
+                  <a class="btn" href="https://github.com/yassin-farkhani/custom-malloc" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-iiwi">
+        <div class="caption">
+          <div>
+            <h3>is-it-worth-it</h3>
+            <div class="badge">[ web ]</div>
+          </div>
+        </div>
+        <div class="stage" data-card="iiwi">
+          <div class="shade"></div>
+          <div class="flipper">
+            <button class="face" type="button" aria-label="Ver la descripción de is-it-worth-it" data-i18n-aria="aria.iiwi"><canvas aria-hidden="true"></canvas></button>
+            <div class="back">
+              <div class="back-in">
+                <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.iiwi">~/proyectos/is-it-worth-it</span><button class="flip-back" type="button" aria-label="Volver a la cara de la carta" data-i18n-aria="aria.flip">×</button></div>
+                <div class="back-body">
+                  <p data-i18n="iiwi.desc">Aplicación web que traduce el precio de cualquier compra a las horas de trabajo que te cuesta pagarla.</p>
+                  <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Flask</span></div>
+                  <a class="btn" href="https://github.com/yassin-farkhani/is-it-worth-it" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="sobre-mi">
+    <div class="about">
+      <div>
+        <div class="section-head">
+          <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.about">cat sobre-mi.txt</span></span>
+          <h2 data-i18n="about.title">Sobre mí</h2>
+        </div>
+        <p class="lead" data-i18n="about.p1">Estudiante de <strong>último curso de Ingeniería Informática</strong> en la Universidad de Huelva, con mención en Ingeniería del Software.</p>
+        <p data-i18n="about.p2">Me oriento hacia la <strong>ciberseguridad</strong>, apoyándome en una base sólida de desarrollo de software y sistemas Linux.</p>
+        <p data-i18n="about.p3">Mi objetivo es especializarme a través de un máster y de proyectos prácticos como los que verás aquí.</p>
       </div>
-
-      <article class="card">
-        <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.keysniffer">~/proyectos/keysniffer</span></div>
-        <div class="card-body">
-          <h3>Keysniffer</h3>
-          <div class="badge" data-i18n="keysniffer.badge">[ seguridad · en desarrollo ]</div>
-          <p data-i18n="keysniffer.desc">Herramienta de línea de comandos que detecta secretos filtrados en el código, como claves de API, tokens y claves privadas, mediante reglas configurables.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">DevSecOps</span><span class="tag">pytest</span></div>
-          <a class="btn" href="https://github.com/yassin-farkhani/keysniffer" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.malloc">~/proyectos/custom-malloc</span></div>
-        <div class="card-body">
-          <h3>custom-malloc</h3>
-          <div class="badge" data-i18n="malloc.badge">[ bajo nivel ]</div>
-          <p data-i18n="malloc.desc">Implementación propia de <code>malloc</code> y <code>free</code> sobre <code>sbrk</code>, con alineación de memoria, división de bloques y fusión de bloques libres para reducir la fragmentación.</p>
-          <div class="tags"><span class="tag">C++</span><span class="tag">Make</span></div>
-          <a class="btn" href="https://github.com/yassin-farkhani/custom-malloc" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="titlebar"><i></i><i></i><i></i><span data-i18n="path.iiwi">~/proyectos/is-it-worth-it</span></div>
-        <div class="card-body">
-          <h3>is-it-worth-it</h3>
-          <div class="badge">[ web ]</div>
-          <p data-i18n="iiwi.desc">Aplicación web que traduce el precio de cualquier compra a las horas de trabajo que te cuesta pagarla.</p>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Flask</span></div>
-          <a class="btn" href="https://github.com/yassin-farkhani/is-it-worth-it" target="_blank" rel="noopener" data-i18n="btn.code">Ver código →</a>
-        </div>
-      </article>
+      <div class="sheet frame-px">
+        <h3 data-i18n="status.title">Estado</h3>
+        <ul class="kv">
+      <li><span class="k" data-i18n="kv.tfg">tfg</span><span class="fill"></span><span class="v">LinuxGuard</span></li>
+      <li><span class="k" data-i18n="kv.year">curso</span><span class="fill"></span><span class="v" data-i18n="kv.year.v">último año</span></li>
+      <li><span class="k" data-i18n="kv.goal">objetivo</span><span class="fill"></span><span class="v" data-i18n="kv.goal.v">ciberseguridad</span></li>
+      <li><span class="k" data-i18n="kv.seek">busco</span><span class="fill"></span><span class="v" data-i18n="kv.seek.v">prácticas / empleo</span></li>
+      <li><span class="k" data-i18n="kv.es">español</span><span class="fill"></span><span class="v" data-i18n="kv.es.v">nativo</span></li>
+      <li><span class="k" data-i18n="kv.en">inglés</span><span class="fill"></span><span class="v" data-i18n="kv.en.v">C1 certificado</span></li>
+    </ul>
+      </div>
     </div>
   </section>
 
   <section class="block" id="stack">
     <div class="section-head">
       <span class="prompt">yassin@huelva:<span class="path">~</span>$ cat stack.txt</span>
-      <h2 class="section-title">Stack</h2>
+      <h2>Stack</h2>
     </div>
     <div class="stack">
-      <div class="panel"><h3 data-i18n="stack.lang">LENGUAJES</h3><ul><li>C</li><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li></ul></div>
-      <div class="panel"><h3>WEB</h3><ul><li>HTML</li><li>CSS</li><li>Flask</li></ul></div>
-      <div class="panel"><h3 data-i18n="stack.sys">SISTEMAS</h3><ul><li>Linux</li><li>Linux Audit</li><li>ptrace</li></ul></div>
-      <div class="panel"><h3 data-i18n="stack.tools">HERRAMIENTAS</h3><ul><li>Git</li><li>GitHub</li><li>Make</li></ul></div>
+      <div class="suit"><h3><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h2v1h-2zM7 1h2v1h-2zM2 2h2v1h-2zM8 2h2v1h-2zM2 3h2v1h-2zM8 3h2v1h-2zM2 4h2v1h-2zM8 4h2v1h-2zM1 5h2v1h-2zM9 5h2v1h-2zM1 6h2v1h-2zM9 6h2v1h-2zM2 7h2v1h-2zM8 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM2 9h2v1h-2zM8 9h2v1h-2zM3 10h2v1h-2zM7 10h2v1h-2z"/></svg><span data-i18n="stack.lang">LENGUAJES</span></h3><ul><li>C</li><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li></ul></div>
+      <div class="suit"><h3><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h12v1h-12zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM11 2h1v1h-1zM0 3h12v1h-12zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h2v1h-2zM6 5h4v1h-4zM11 5h1v1h-1zM0 6h1v1h-1zM2 6h2v1h-2zM11 6h1v1h-1zM0 7h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM11 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h12v1h-12z"/></svg><span>WEB</span></h3><ul><li>HTML</li><li>CSS</li><li>Flask</li></ul></div>
+      <div class="suit"><h3><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1h-1zM5 0h1v1h-1zM8 0h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM1 2h9v1h-9zM0 3h2v1h-2zM9 3h3v1h-3zM1 4h1v1h-1zM3 4h5v1h-5zM9 4h1v1h-1zM0 5h2v1h-2zM3 5h1v1h-1zM7 5h1v1h-1zM9 5h3v1h-3zM1 6h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM0 7h2v1h-2zM3 7h5v1h-5zM9 7h3v1h-3zM1 8h1v1h-1zM9 8h1v1h-1zM1 9h9v1h-9zM2 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1z"/></svg><span data-i18n="stack.sys">SISTEMAS</span></h3><ul><li>Linux</li><li>Linux Audit</li><li>ptrace</li></ul></div>
+      <div class="suit"><h3><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 0h3v1h-3zM6 1h2v1h-2zM6 2h2v1h-2zM11 2h1v1h-1zM6 3h2v1h-2zM10 3h2v1h-2zM6 4h5v1h-5zM5 5h5v1h-5zM4 6h3v1h-3zM3 7h3v1h-3zM2 8h3v1h-3zM1 9h3v1h-3zM1 10h2v1h-2z"/></svg><span data-i18n="stack.tools">HERRAMIENTAS</span></h3><ul><li>Git</li><li>GitHub</li><li>Make</li></ul></div>
     </div>
   </section>
 
-  <section class="block contact" id="contacto">
-    <div class="section-head">
-      <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.contact">./contactar.sh</span></span>
-      <h2 class="section-title" data-i18n="nav.contact">Contacto</h2>
-    </div>
-    <p data-i18n="contact.text">Para prácticas, colaboraciones o cualquier consulta, escríbeme aquí o por LinkedIn.</p>
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/mzegepvd" method="POST">
+  <section class="block" id="contacto">
+    <div class="contact">
+      <div>
+        <div class="section-head">
+          <span class="prompt">yassin@huelva:<span class="path">~</span>$ <span data-i18n="cmd.contact">./contactar.sh</span></span>
+          <h2 data-i18n="nav.contact">Contacto</h2>
+        </div>
+        <p class="lead" data-i18n="contact.text">Para prácticas, colaboraciones o cualquier consulta, escríbeme aquí o por LinkedIn.</p>
+        <div class="actions">
+        <a class="btn" href="https://github.com/yassin-farkhani" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <form class="contact-form frame-px" id="contactForm" action="https://formspree.io/f/mzegepvd" method="POST">
       <label for="cf-name" data-i18n="form.name">nombre</label>
       <input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name">
       <label for="cf-email" data-i18n="form.email">email</label>
@@ -516,12 +601,9 @@
       <textarea id="cf-msg" name="message" required maxlength="5000"></textarea>
       <div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="_subject" value="Nuevo mensaje desde yassin-farkhani.dev">
-      <button class="btn" type="submit" data-i18n="form.send">Enviar</button>
+      <button class="btn main" type="submit" data-i18n="form.send">Enviar</button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
-    <div class="actions">
-      <a class="btn" href="https://www.linkedin.com/in/yassin-farkhani/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/yassin-farkhani" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
 </main>
@@ -569,8 +651,8 @@
     'about.p1': '<strong>Final-year Computer Engineering</strong> student at the University of Huelva, specialising in Software Engineering.',
     'about.p2': 'I am focused on <strong>cybersecurity</strong>, backed by a solid foundation in software development and Linux systems.',
     'about.p3': 'My goal is to specialise through a master\'s degree and hands-on projects like the ones you will find here.',
-    'links.title': 'Links',
-    'links.all': 'View all',
+    'hero.cta': 'View projects',
+    'cmd.about': 'cat about-me.txt',
     'status.title': 'Status',
     'kv.tfg': 'thesis',
     'kv.year': 'year',       'kv.year.v': 'final year',
@@ -582,6 +664,13 @@
     'aria.prev': 'Previous projects',
     'aria.next': 'More projects',
     'aria.projects': 'Projects',
+    'aria.linuxguard': 'View the LinuxGuard description',
+    'aria.keysniffer': 'View the Keysniffer description',
+    'aria.mova': 'View the Mova description',
+    'aria.malloc': 'View the custom-malloc description',
+    'aria.iiwi': 'View the is-it-worth-it description',
+    'aria.flip': 'Return to the front of the card',
+    'cards.hint': 'Select a card to flip it over.',
     'path.linuxguard': '~/projects/linuxguard',
     'lg.star': '★ THESIS',
     'lg.badge': '<span class="nw">[ Bachelor\'s Thesis ·</span> <span class="nw">in development ]</span>',
@@ -590,13 +679,16 @@
     'lg.desc': 'Intrusion detection system for Linux, built from scratch. It aims to monitor processes in real time, detect malicious activity and raise severity-ranked alerts, with rules mapped to MITRE ATT&amp;CK.',
     'btn.code': 'View code →',
     'path.keysniffer': '~/projects/keysniffer',
-    'keysniffer.badge': '[ security · in development ]',
-    'keysniffer.desc': 'Command-line tool that finds leaked secrets in code, such as API keys, tokens and private keys, using configurable rules.',
+    'keysniffer.badge': '[ security ]',
+    'keysniffer.desc': 'Command-line tool that finds leaked secrets, such as API keys, tokens and private keys, in files, Git history and staged changes. It installs a pre-commit hook, explains how to resolve each finding and generates text, JSON and SARIF reports.',
     'path.malloc': '~/projects/custom-malloc',
     'malloc.badge': '[ low level ]',
     'malloc.desc': 'Custom implementation of <code>malloc</code> and <code>free</code> on top of <code>sbrk</code>, with memory alignment, block splitting and free-block coalescing to reduce fragmentation.',
     'path.iiwi': '~/projects/is-it-worth-it',
     'iiwi.desc': 'Web app that turns the price of any purchase into the hours of work it takes to pay for it.',
+    'path.mova': '~/projects/mova',
+    'mova.badge': '<span class="nw">[ desktop app ·</span> <span class="nw">released ]</span>',
+    'mova.desc': 'Movie and TV series library and player for Windows, built for personal use. It reads videos from a local folder, groups them by saga and season, fetches posters and details from TMDB and saves playback progress.',
     'stack.lang': 'LANGUAGES',
     'stack.sys': 'SYSTEMS',
     'stack.tools': 'TOOLS',
@@ -647,6 +739,509 @@
     const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
     if (saved === 'en') setLang('en');
     else if (saved === null && !langs.some(l => /^es\b/i.test(l))) setLang('en', false);
+  })();
+
+  (function () {
+    const row = document.getElementById('projects');
+    if (!row) return;
+    const PX = 3.6, TAU = Math.PI * 2;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const FONT = {
+      A: [14, 17, 31, 17, 17], C: [15, 16, 16, 16, 15], D: [30, 17, 17, 17, 30], E: [31, 16, 30, 16, 31],
+      F: [31, 16, 30, 16, 16], G: [15, 16, 19, 17, 15], H: [17, 17, 31, 17, 17], I: [31, 4, 4, 4, 31],
+      K: [17, 18, 28, 18, 17], L: [16, 16, 16, 16, 31], M: [17, 27, 21, 17, 17], N: [17, 25, 21, 19, 17],
+      O: [14, 17, 17, 17, 14], R: [30, 17, 30, 18, 17], S: [15, 16, 14, 1, 30], T: [31, 4, 4, 4, 4],
+      U: [17, 17, 17, 17, 14], V: [17, 17, 17, 10, 4], W: [17, 17, 21, 27, 17], X: [17, 10, 4, 10, 17],
+      Y: [17, 10, 4, 4, 4], '-': [0, 0, 14, 0, 0]
+    };
+
+    function layer(w, h) {
+      const d = new Int32Array(w * h).fill(-1);
+      const L = {
+        w, h, d,
+        clear() { d.fill(-1); },
+        px(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = c; },
+        rect(x, y, a, b, c) { for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) L.px(x + i, y + j, c); },
+        oval(cx, cy, rx, ry, c, y0 = -1e9, y1 = 1e9) {
+          for (let y = Math.max(y0, Math.ceil(cy - ry)); y <= Math.min(y1, cy + ry); y++) {
+            const k = rx * Math.sqrt(Math.max(0, 1 - ((y - cy) / (ry + .3)) ** 2));
+            for (let x = Math.round(cx - k); x <= Math.round(cx + k); x++) L.px(x, y, c);
+          }
+        },
+        line(x0, y0, x1, y1, c) {
+          const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1;
+          for (let i = 0; i <= n; i++) L.px(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c);
+        },
+        art(x, y, rows, c) { rows.forEach((r, j) => [...r].forEach((k, i) => { if (k !== '.') L.px(x + i, y + j, c[k]); })); },
+        outline(c) {
+          const s = d.slice();
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            if (s[i] < 0 && ((x && s[i - 1] >= 0) || (x < w - 1 && s[i + 1] >= 0) || (y && s[i - w] >= 0) || (y < h - 1 && s[i + w] >= 0))) d[i] = c;
+          }
+        }
+      };
+      return L;
+    }
+
+    let r = 0, g = 0, b = 0;
+    const set = c => { r = c >> 16; g = c >> 8 & 255; b = c & 255; };
+    const mix = (c, k) => { r += ((c >> 16) - r) * k; g += ((c >> 8 & 255) - g) * k; b += ((c & 255) - b) * k; };
+    const tint = (h, k) => {
+      r += (128 + 127 * Math.cos(TAU * h) - r) * k;
+      g += (128 + 127 * Math.cos(TAU * (h - .33)) - g) * k;
+      b += (128 + 127 * Math.cos(TAU * (h - .67)) - b) * k;
+    };
+    const step = (v, n) => Math.round(v * n) / n;
+    const ramp = (list, v) => set(list[clamp(Math.floor(v * list.length), 0, list.length - 1)]);
+    const noise = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+
+    const CARDS = {
+      linuxguard: {
+        name: 'LINUXGUARD', ink: 0xf0e4c4, edge: 0xacbdba,
+        bg(x, y, t, s) {
+          const cx = x - s.w / 2, cy = y - s.h / 2, q = Math.hypot(cx, cy) / s.w;
+          const a = Math.atan2(cy, cx) + 2.6 * (1 - q) + t * .12;
+          let u = q * Math.cos(a) * 6, v = q * Math.sin(a) * 6;
+          for (let i = 0; i < 3; i++) { u += Math.sin(v * 1.1 + t * .25 + i); v += Math.cos(u * .9 - t * .2); }
+          ramp([0x120f08, 0x221b0d, 0x3a2e14, 0x5a4720, 0x221b0d], .5 + .5 * Math.sin(u * .9 + v * .5));
+        },
+        draw(L, t, s) {
+          const x = Math.round(s.w / 2), y = Math.round(s.h / 2) - 66;
+          const D = 0x0c1b21, D2 = 0x1b3038, W = 0xe4eded, A = 0xacbdba, G = 0xd9b45a, G2 = 0xf3d98b, G3 = 0x8f6a22;
+          const gx = clamp(Math.round(s.tx * 2.4), -2, 2), gy = clamp(Math.round(s.ty * 2), -1, 1);
+          L.oval(x - 11, y + 106, 10, 4, G); L.oval(x + 11, y + 106, 10, 4, G);
+          L.rect(x - 19, y + 108, 17, 2, G3); L.rect(x + 3, y + 108, 17, 2, G3);
+          L.oval(x - 23, y + 76, 5, 17, D); L.oval(x + 23, y + 76, 5, 17, D);
+          L.oval(x, y + 78, 23, 29, D); L.oval(x, y + 50, 18, 18, D);
+          L.oval(x - 1, y + 82, 17, 24, A); L.oval(x + 1, y + 81, 15, 23, W);
+          L.oval(x - 7, y + 53, 7, 8, W); L.oval(x + 7, y + 53, 7, 8, W); L.rect(x - 6, y + 57, 13, 6, W);
+          const shut = t % 4.3 < .13;
+          for (const k of [-6, 6]) {
+            if (shut) L.rect(x + k - 2, y + 53, 5, 1, D);
+            else { L.rect(x + k - 1 + gx, y + 50 + gy, 3, 5, D); L.px(x + k + 1 + gx, y + 50 + gy, W); }
+          }
+          L.oval(x, y + 59, 6, 3, G); L.rect(x - 4, y + 60, 9, 1, G3); L.rect(x - 3, y + 57, 5, 1, G2);
+          L.oval(x, y + 46, 20, 19, 0x74868a, 0, y + 43); L.oval(x - 3, y + 45, 15, 16, A, 0, y + 42);
+          L.oval(x - 7, y + 40, 5, 8, W, 0, y + 41);
+          L.rect(x - 21, y + 43, 43, 4, 0x4f6166); L.rect(x - 21, y + 43, 43, 1, A);
+          for (let i = -18; i < 20; i += 6) L.px(x + i, y + 45, W);
+          L.rect(x - 1, y + 25, 3, 18, 0x4f6166);
+          for (let i = 0; i < 17; i++) {
+            const o = Math.round(Math.sin(t * 2.2 - i * .4) * i * .09);
+            L.rect(x + i - 1, y + 18 + o + Math.round(i * i * .045), 3, 7 - (i >> 2), i % 4 ? G : G2);
+          }
+          const sx = x + 5, sy = y + 70;
+          for (let j = 0; j < 32; j++) {
+            const k = j < 17 ? 13 : Math.round(13 * Math.sqrt(Math.max(0, 1 - ((j - 17) / 15) ** 2)));
+            L.rect(sx + 13 - k, sy + j, k * 2 + 1, 1, G);
+            if (j > 1 && j < 29 && k > 2) L.rect(sx + 15 - k, sy + j, k * 2 - 3, 1, j % 2 ? 0x0a171b : 0x081316);
+          }
+          L.rect(sx, sy, 27, 1, G2); L.rect(sx, sy, 1, 17, G2);
+          L.art(sx + 6, sy + 8, ['a....', '.a...', '..a..', '...a.', '..a..', '.a...', 'a....'], { a: G2 });
+          if (t % 1 < .55) L.rect(sx + 14, sy + 14, 6, 2, G2);
+          L.rect(x - 22, y + 74, 1, 14, D2);
+        },
+        fx(x, y, t, s) {
+          const dx = x - s.w / 2, dy = y - s.h * .46, a = Math.atan2(dy, dx), q = Math.hypot(dx, dy);
+          const p = Math.pow(Math.abs(Math.cos(a * 1.5 + t * .28 + s.tx * 1.1)), 26) + .7 * Math.pow(Math.abs(Math.cos(a - t * .2 - s.ty * 1.2 + 1)), 44);
+          const k = clamp(q / 34) * (.35 + .65 * (.5 + .5 * Math.sin(q * 1.9)));
+          mix(0xfff1c9, step(clamp(p * k * .62), 9));
+        }
+      },
+
+      keysniffer: {
+        name: 'KEYSNIFFER', ink: 0xf1ecf7, edge: 0xcddddd,
+        bg(x, y, t) {
+          const a = (x + y + t * 3) / 11, c = (x - y) / 11;
+          const m = Math.abs(a - Math.floor(a) - .5) + Math.abs(c - Math.floor(c) - .5);
+          set((Math.floor(a) + Math.floor(c)) & 1 ? 0x3b2f55 : 0x2f2547);
+          if (m < .2) mix(0x8f7fb0, .5);
+        },
+        draw(L, t, s) {
+          const x = Math.round(s.w / 2), n = t % 2.6 < .7 ? Math.round(Math.sin(t * 26)) : 0, y = Math.round(s.h / 2) - 46;
+          const T = 0xb98d68, T2 = 0x99704f, E = 0x6a4836, E2 = 0x553829, C = 0xefe3d0, C2 = 0xd2c0a6, K = 0x15131a, H = 0x7f8fa3, H2 = 0x5c6a80, H3 = 0xa9b8c8;
+          L.oval(x, y + 41, 21, 21, T); L.oval(x + 12, y + 42, 9, 17, T2);
+          L.oval(x - 21, y + 48, 7, 21, E); L.oval(x + 21, y + 48, 7, 21, E2); L.oval(x - 23, y + 46, 3, 15, 0x7d5845);
+          const gx = clamp(Math.round(s.tx * 2), -1, 1), shut = (t + 1.4) % 3.7 < .13;
+          for (const k of [-9, 9]) {
+            L.oval(x + k, y + 38, 4, 4, C);
+            if (shut) L.rect(x + k - 3, y + 38, 7, 1, E); else { L.oval(x + k + gx, y + 39, 2, 2, K); L.px(x + k + 1 + gx, y + 37, C); }
+            L.rect(x + k - 4, y + 33, 9, 2, E);
+          }
+          const my = y + 68;
+          L.oval(x, y + 66, 9, 7, 0x7e3f4d); L.oval(x, y + 70, 5, 5, 0xc7788a);
+          const M = 0xcddddd, M2 = 0x8aa3a6, M3 = 0xffffff;
+          L.oval(x - 22, my, 8, 8, M); L.oval(x - 22, my, 4, 4, -1); L.rect(x - 28, my + 5, 12, 1, M2);
+          L.rect(x - 14, my - 2, 40, 4, M); L.rect(x - 14, my + 1, 40, 1, M2); L.rect(x + 16, my + 2, 3, 6, M); L.rect(x + 22, my + 2, 4, 8, M);
+          L.rect(x + 18, my + 2, 1, 6, M2); L.rect(x + 25, my + 2, 1, 8, M2); L.rect(x - 26, my - 6, 5, 1, M3); L.rect(x + 14, my - 2, 9, 1, M3);
+          L.oval(x - 7, y + 58, 9, 9, C); L.oval(x + 7, y + 58, 9, 9, C2); L.oval(x + 5, y + 57, 8, 8, C); L.oval(x, y + 52, 8, 7, C);
+          L.rect(x, y + 55, 1, 9, E);
+          for (const k of [-11, -8, 8, 11]) L.px(x + k, y + 60 + (k & 1), E);
+          L.oval(x, y + 50 + n, 6, 4, K); L.rect(x - 3, y + 47 + n, 4, 1, 0x8d8796);
+          L.oval(x, y + 25, 20, 16, H, 0, y + 27); L.oval(x + 9, y + 26, 10, 13, H2, 0, y + 27);
+          for (let j = 11; j < 27; j += 5) for (let i = -16; i < 17; i += 6) if (L.d[(y + j) * L.w + x + i] >= 0) L.rect(x + i, y + j, 3, 2, H3);
+          L.rect(x - 1, y + 8, 3, 3, H3);
+          L.oval(x, y + 31, 24, 5, H2, 0, y + 30); L.rect(x - 23, y + 29, 47, 3, H2); L.rect(x - 21, y + 28, 43, 1, H3);
+          const q = (t * .7) % 1;
+          if (q < .5) { const z = q < .25 ? 1 : 2; for (let i = -z; i <= z; i++) { L.px(x - 28 + i, my - 9, M3); L.px(x - 28, my - 9 + i, M3); } }
+        },
+        fx(x, y, t, s) {
+          const u = x / s.w, v = y / s.h;
+          const w = Math.sin(u * 7 + t * .9 + s.tx * 2.4) + Math.sin(v * 9 - t * .7 + s.ty * 2.4) + Math.sin((u + v) * 6 + t * .5);
+          const line = (x + Math.round(t * 2)) % 6 === 0 || (y + Math.round(t * 2)) % 6 === 0 ? 1 : .35;
+          tint(.55 + step(w, 6) * .13 + s.tx * .1, clamp(.1 + .13 * w) * line + .06);
+        }
+      },
+
+      mova: {
+        name: 'MOVA', ink: 0xffffff, edge: 0xffffff,
+        bg(x, y, t) {
+          const k = ((x + y * .55 - t * 5) % 26 + 26) % 26, l = ((y - x * .55) % 7 + 7) % 7;
+          set(k < 17 ? 0x4a3b86 : 0x2a2152);
+          if (k >= 1.5 && k < 4.5 && l < 3.6) set(0xb9abec);
+          if (k >= 12.5 && k < 15.5 && l < 3.6) set(0xb9abec);
+          if (k >= 6 && k < 11) set(l < .9 ? 0x4a3b86 : 0x6d5ab2);
+        },
+        draw(L, t, s) {
+          const x = Math.round(s.w / 2), y = Math.round(s.h / 2) - 47;
+          const B = 0x5b6f86, B2 = 0x3d4c62, B3 = 0x8aa0b6, K = 0x101722, M = 0xcddddd;
+          const o = Math.round(Math.sin(t * 1.6));
+          for (const k of [0, 1]) { L.line(x - 2 + k, y + 26, x - 15 + k + o, y + 6, M); L.line(x + 2 + k, y + 26, x + 14 + k + o, y + 9, M); }
+          L.oval(x - 15 + o, y + 5, 2, 2, 0xe58fb0); L.oval(x + 15 + o, y + 8, 2, 2, 0x8fd5e5);
+          L.oval(x, y + 27, 8, 5, B2);
+          L.rect(x - 20, y + 77, 5, 8, B2); L.rect(x + 16, y + 77, 5, 8, B2); L.rect(x - 22, y + 84, 7, 2, K); L.rect(x + 16, y + 84, 7, 2, K);
+          L.rect(x - 27, y + 30, 55, 47, B); L.rect(x - 25, y + 28, 51, 51, B); L.rect(x - 25, y + 28, 51, 2, B3); L.rect(x - 27, y + 31, 2, 43, B3);
+          L.rect(x - 25, y + 77, 51, 2, B2); L.rect(x + 26, y + 32, 2, 45, B2);
+          const w = 38, h = 38, sx = x - 22, sy = y + 34;
+          L.rect(sx - 1, sy, w + 2, h, K); L.rect(sx, sy - 1, w, h + 2, K);
+          for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+            let c = [0x2c2f63, 0x4b4486, 0x7f5fa0, 0xb9759f, 0xe39a9a][clamp(Math.floor(j / 5.4), 0, 4)];
+            const dx = i - 19, dy = j - 19;
+            if (dx * dx + dy * dy < 82) c = (j > 19 && j % 3 === 0) ? c : 0xf7cfc0;
+            if (j > 25 + 4 * Math.sin((i + t * 3) * .22)) c = 0x39345f;
+            if (j > 29 + 3 * Math.sin((i + t * 8) * .3 + 1)) c = 0x1d1c38;
+            if (j < 12 && noise(i, j) > .97 && Math.sin(t * 2 + i) > -.3) c = 0xffffff;
+            if ((j + Math.floor(t * 9)) % 19 === 0) c = 0x9aa6d8;
+            L.px(sx + i, sy + j, c);
+          }
+          for (let j = -8; j < 9; j++) L.rect(sx + 13, sy + 19 + j, 4 + Math.round((8 - Math.abs(j)) * 1.4), 1, 0x101722);
+          for (let j = -6; j < 7; j++) L.rect(sx + 15, sy + 19 + j, 1 + Math.round((6 - Math.abs(j)) * 1.4), 1, 0xffffff);
+          L.rect(sx + 4, sy + h - 5, w - 8, 2, 0x5d6094); L.rect(sx + 4, sy + h - 5, Math.floor((t * 1.4) % (w - 8)) + 1, 2, 0xffffff);
+          L.oval(x + 22, y + 39, 3, 3, K); L.oval(x + 22, y + 48, 3, 3, K);
+          L.px(x + 22 + Math.round(Math.cos(t) * 2), y + 39 + Math.round(Math.sin(t) * 2), M); L.px(x + 22, y + 46, M);
+          for (let j = 56; j < 72; j += 3) L.rect(x + 20, y + j, 5, 1, K);
+        },
+        fx(x, y, t, s) {
+          const u = x / s.w - .5, v = y / s.h - .5;
+          const a = Math.sin(u * 5 + Math.sin(v * 6 + t * .5) * 1.4 + s.tx * 1.6) + Math.cos(v * 5 - Math.sin(u * 5 - t * .4) * 1.4 + s.ty * 1.6);
+          tint(step(a * .35 + t * .06 + (u + v) * .35, 22), s.on ? .16 : .33);
+          const k = Math.pow(.5 + .5 * Math.sin((u - v) * 5 - t * .8 + s.tx * 3), 14);
+          mix(0xffffff, step(k * (s.on ? .22 : .4), 8));
+        }
+      },
+
+      malloc: {
+        name: 'CUSTOM-MALLOC', ink: 0xbfeee6, edge: 0x4f7f80,
+        init(s) { s.heap = [{ n: 6, c: 0 }, { n: 3, c: 1 }, { n: 5, c: 2 }, { n: 4, c: -1 }, { n: 7, c: 3 }, { n: 2, c: 4 }, { n: 13, c: -1 }]; s.next = 0; s.live = 0; },
+        bg(x, y, t, s) {
+          set(0x04181b);
+          const i = Math.floor(y / 8), j = Math.floor(x / 8), h = noise(j, i), px = x % 8, py = y % 8;
+          const on = (h < .42 && py === 3) || (h >= .42 && h < .8 && px === 3) || (h >= .8 && ((py === 3 && px >= 3) || (px === 3 && py >= 3)));
+          if (on) { set(0x0f4a4a); const p = ((x + y) * .05 - t * .9 + noise(i, 3)) % 1; if (p > -.12 && p < 0) set(0x8ff0de); }
+          if (h > .72 && px >= 2 && px <= 4 && py >= 2 && py <= 4) set(px === 3 && py === 3 ? 0x04181b : 0x2c7a76);
+        },
+        draw(L, t, s) {
+          const H = s.heap, COL = [0xa599b5, 0x6fb7b0, 0xcddddd, 0x6d86c4, 0xc78a9d];
+          if (t > s.next) {
+            s.next = t + .55;
+            const used = H.filter(k => k.c >= 0), free = H.reduce((m, k) => m + (k.c < 0 ? k.n : 0), 0);
+            if (used.length && (free < 9 || Math.random() < .42)) {
+              used[Math.floor(Math.random() * used.length)].c = -1;
+              for (let i = H.length - 1; i > 0; i--) if (H[i].c < 0 && H[i - 1].c < 0) { H[i - 1].n += H[i].n; H.splice(i, 1); }
+            } else {
+              const n = 2 + Math.floor(Math.random() * 6), i = H.findIndex(k => k.c < 0 && k.n >= n);
+              if (i >= 0) { if (H[i].n > n) H.splice(i + 1, 0, { n: H[i].n - n, c: -1 }); H[i].n = n; H[i].c = s.live++ % COL.length; }
+            }
+          }
+          const x = Math.round(s.w / 2), y = Math.round(s.h / 2) - 33;
+          for (let i = 0; i < 8; i++) {
+            for (const [a, c] of [[-25, 0xacbdba], [22, 0x7d9391]]) { L.rect(x + a, y + 5 + i * 7, 4, 3, c); L.rect(x + a, y + 7 + i * 7, 4, 1, 0x566a6a); }
+          }
+          L.rect(x - 22, y, 45, 65, 0x18262b); L.rect(x - 22, y, 45, 2, 0x3b5157); L.rect(x - 22, y, 1, 65, 0x2c4047); L.rect(x - 22, y + 63, 45, 2, 0x0b1417);
+          L.oval(x, y, 4, 4, 0x0b1417, y);
+          L.oval(x - 18, y + 7, 2, 2, 0x0b1417);
+          L.rect(x - 20, y + 13, 41, 46, 0x050d10);
+          let cell = 0;
+          for (const k of H) for (let i = 0; i < k.n; i++, cell++) {
+            const cx = x - 20 + (cell % 8) * 5, cy = y + 14 + Math.floor(cell / 8) * 9;
+            if (k.c < 0) { L.px(cx + 2, cy + 4, 0x2c5a5a); L.px(cx + 3, cy + 4, 0x2c5a5a); continue; }
+            const last = i === k.n - 1;
+            L.rect(cx + 1, cy, last ? 4 : 5, 8, COL[k.c]); L.rect(cx + 1, cy + 7, last ? 4 : 5, 1, 0x3a4d57);
+            if (!i) { L.rect(cx + 1, cy, 2, 7, 0xffffff); L.px(cx + 1, cy + 7, 0x9fb0b0); }
+          }
+        },
+        fx(x, y, t, s) {
+          const k = Math.sin((x * .9 + y * .55) * .07 - t * 1.1 + s.tx * 2.6 + s.ty);
+          if (k > .8) { const q = step((k - .8) / .2, 3) * (s.on ? .3 : .42); r += (255 - 2 * r) * q; g += (238 - 2 * g) * q; b += (255 - 2 * b) * q; }
+          else if (k < -.55) mix(0x5b3f9a, step((-.55 - k) * .7, 12));
+        }
+      },
+
+      iiwi: {
+        name: 'IS-IT-WORTH-IT', ink: 0xfdeef0, edge: 0xe7d3da,
+        bg(x, y, t, s) {
+          const a = Math.atan2(y - s.h / 2, x - s.w / 2) / TAU * 14 + t * .18, q = Math.hypot(x - s.w / 2, y - s.h / 2);
+          set((a - Math.floor(a)) < .5 ? 0x7a3a50 : 0x5d2a40);
+          if (q < 31) mix(0xb96a7c, .35); if (q < 24) mix(0xe0a0a4, .3);
+        },
+        draw(L, t, s) {
+          const x = Math.round(s.w / 2), y = Math.round(s.h / 2) - 37;
+          const W = 0x5a4a63, W2 = 0x84708f, W3 = 0x3c3044, S = 0x8fd0c4, S2 = 0x5fa89e, GL = 0xe9f3f3;
+          const half = j => Math.round(2 + 15 * Math.pow(clamp((Math.abs(j - 37) - 1) / 27), .55));
+          const p = (t / 16) % 1;
+          for (let j = 7; j < 68; j++) {
+            const k = half(j);
+            L.rect(x - k - 1, y + j, k * 2 + 3, 1, 0xb7cdd0); L.rect(x - k, y + j, k * 2 + 1, 1, 0x33293f);
+            const top = 14 + p * 23, bot = 67 - p * 21;
+            if (j < 37 && j >= top) L.rect(x - k, y + j, k * 2 + 1, 1, j < top + 1.5 ? 0xc4eee4 : S);
+            if (j > 37) for (let i = -k; i <= k; i++) if (j > bot - 4 * p + Math.abs(i) * .42) L.px(x + i, y + j, (i + j) % 5 ? S : S2);
+            if (k > 5) { L.rect(x - k + 2, y + j, 1, 1, GL); if (j % 9 < 5) L.px(x - k + 4, y + j, 0x9fb9c2); }
+          }
+          if (p < .97) for (let j = 36; j < 66 - p * 20; j++) if ((j + Math.floor(t * 18)) % 3) L.px(x, y + j, S);
+          for (const j of [1, 68]) { L.rect(x - 22, y + j, 45, 6, W); L.rect(x - 22, y + j, 45, 2, W2); L.rect(x - 22, y + j + 5, 45, 1, W3); }
+          L.rect(x - 21, y + 7, 3, 61, W); L.rect(x + 19, y + 7, 3, 61, W); L.rect(x - 21, y + 7, 1, 61, W2); L.rect(x + 21, y + 7, 1, 61, W3);
+          const o = Math.round(Math.sin(t * 1.7) * 1.6), tx = x + 9 + o, ty = y + 46;
+          L.line(x + 20, y + 38, tx + 9, ty + 3, GL);
+          for (let j = 0; j < 27; j++) { const k = j < 6 ? 4 + j : 9; L.rect(tx + 9 - k, ty + j, k * 2 + 1, 1, j > 25 ? 0xb9a3ab : 0xfdf3ee); }
+          L.oval(tx + 9, ty + 4, 1, 1, 0x7a3a50);
+          L.art(tx + 4, ty + 10, ['...aaaa.', '..aa..aa', '.aa.....', 'aaaaaa..', '.aa.....', 'aaaaaa..', '.aa.....', '..aa..aa', '...aaaa.'], { a: 0x9a4760 });
+        },
+        fx(x, y, t, s) {
+          const gx = x / 13, gy = y / 13, ix = Math.floor(gx), iy = Math.floor(gy);
+          let d1 = 9, d2 = 9, id = 0;
+          for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) {
+            const n = noise(ix + i, iy + j), m = noise(iy + j + 9, ix + i + 4);
+            const d = Math.abs(ix + i + n - gx) + Math.abs(iy + j + m - gy) * .8;
+            if (d < d1) { d2 = d1; d1 = d; id = n * 7 + m; } else if (d < d2) d2 = d;
+          }
+          const k = Math.pow(.5 + .5 * Math.sin(id * 9 + t * .9 + s.tx * 4 + s.ty * 3), 5);
+          tint(id + t * .05 + s.tx * .3, step(k * (s.on ? .2 : .36), 8));
+          if (k > .8) mix(0xffffff, .22);
+          if (d2 - d1 < .06) mix(0xffffff, .16);
+        }
+      }
+    };
+
+    const CUT = [4, 2, 1, 1];
+    function build(s) {
+      const w = s.w = Math.round(s.stage.clientWidth / PX), h = s.h = Math.round(s.stage.clientHeight / PX);
+      s.canvas.width = w; s.canvas.height = h;
+      s.ctx = s.canvas.getContext('2d');
+      s.img = s.ctx.createImageData(w, h);
+      s.layer = layer(w, h);
+      const out = (x, y) => {
+        const j = Math.min(y, h - 1 - y), i = Math.min(x, w - 1 - x);
+        return j < 0 || i < 0 || (j < 4 && i < CUT[j]);
+      };
+      const near = (x, y, n) => out(x, y - n) || out(x, y + n) || out(x - n, y) || out(x + n, y);
+      s.mask = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+        s.mask[y * w + x] = out(x, y) ? 0 : near(x, y, 1) || near(x, y, 2) ? 1 : near(x, y, 3) ? 2 : 3;
+      s.text = layer(w, h);
+      [...s.def.name].forEach((ch, n) => FONT[ch].forEach((bits, j) => {
+        for (let i = 0; i < 5; i++) if (bits >> (4 - i) & 1) {
+          s.text.px(5 + i, 6 + n * 6 + j, s.def.ink);
+          s.text.px(w - 6 - i, h - 7 - n * 6 - j, s.def.ink);
+        }
+      }));
+      s.text.outline(0x0a0d12);
+    }
+
+    function paint(s, t) {
+      const { w, h, def, layer: L, mask, text } = s, px = s.img.data;
+      L.clear();
+      def.draw(L, t, s);
+      L.outline(0x0a0d12);
+      L.outline(0xf4f7f7);
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+        const o = i * 4, m = mask[i];
+        if (!m) { px[o + 3] = 0; continue; }
+        if (m === 1) set(def.edge);
+        else if (m === 2) set(0x0a0d12);
+        else if (L.d[i] >= 0) set(L.d[i]);
+        else if (text.d[i] >= 0) set(text.d[i]);
+        else {
+          def.bg(x, y, t, s);
+          if (x > 1 && y > 2 && L.d[i - 2 * w - 2] >= 0) mix(0x000000, .38);
+        }
+        s.on = m === 3 && L.d[i] >= 0;
+        if (m !== 2) def.fx(x, y, t, s);
+        if (s.flash > .02) mix(0xffffff, s.flash * .5);
+        px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = 255;
+      }
+      s.ctx.putImageData(s.img, 0, 0);
+    }
+
+    function flip(s, open, focus) {
+      if (s.open === open) return;
+      s.open = open;
+      s.face.inert = open;
+      s.back.inert = !open;
+      s.zv += 2.6; s.wv += open ? 60 : -60;
+      s.flash = 1;
+      if (focus) (open ? s.close : s.face).focus({ preventScroll: true });
+    }
+
+    const list = [...row.querySelectorAll('.stage')].map((stage, n) => {
+      const q = c => stage.querySelector(c);
+      const s = {
+        stage, n, def: CARDS[stage.dataset.card], face: q('.face'), back: q('.back'), close: q('.flip-back'), canvas: q('.face canvas'),
+        flipper: q('.flipper'), shade: q('.shade'), frame: q('.frame'),
+        open: false, seen: false, hover: false, tx: 0, ty: 0, mx: 0, my: 0, a: 0, av: 0, z: 1, zv: 0, wz: 0, wv: 0, flash: 0, last: 0, gap: 66
+      };
+      s.back.inert = true;
+      if (s.def.init) s.def.init(s);
+      s.face.addEventListener('click', e => flip(s, true, e.detail === 0));
+      s.close.addEventListener('click', e => flip(s, false, e.detail === 0));
+      s.back.addEventListener('click', e => {
+        if (!e.target.closest('a, button') && String(getSelection()) === '') flip(s, false);
+      });
+      stage.addEventListener('keydown', e => { if (e.key === 'Escape' && s.open) flip(s, false, true); });
+      stage.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const k = stage.getBoundingClientRect();
+        if (!s.hover) { s.hover = true; s.zv += .7; s.wv += 22; }
+        s.mx = clamp((e.clientX - k.left) / k.width * 2 - 1, -1, 1);
+        s.my = clamp((e.clientY - k.top) / k.height * 2 - 1, -1, 1);
+      });
+      stage.addEventListener('pointerleave', () => { s.hover = false; s.mx = s.my = 0; });
+      return s;
+    });
+    row.classList.add('live');
+    list.forEach(build);
+    window.addEventListener('resize', () => list.forEach(s => {
+      if (Math.round(s.stage.clientWidth / PX) !== s.w || Math.round(s.stage.clientHeight / PX) !== s.h) build(s);
+    }));
+
+    let running = false, before = 0;
+    function frame(now) {
+      const dt = Math.min(.04, (now - before) / 1000), t = now / 1000;
+      before = now;
+      let any = false, slots = 2;
+      for (const s of list) {
+        if (!s.seen) continue;
+        any = true;
+        const goal = s.open ? 180 : 0, calm = s.open ? 0 : 1;
+        for (let i = 0; i < 4; i++) {
+          const d = dt / 4;
+          s.av += ((goal - s.a) * 130 - s.av * 15) * d; s.a += s.av * d;
+          s.zv += (((s.hover && !s.open ? 1.035 : 1) - s.z) * 260 - s.zv * 15) * d; s.z += s.zv * d;
+          s.wv += (-s.wz * 210 - s.wv * 11) * d; s.wz += s.wv * d;
+        }
+        const k = 1 - Math.exp(-dt * 11);
+        s.tx += (s.mx - s.tx) * k; s.ty += (s.my - s.ty) * k;
+        s.flash *= Math.exp(-dt * 7);
+        if (s.open && Math.abs(goal - s.a) < .05 && Math.abs(s.av) < .5) { s.a = goal; s.av = 0; }
+        const f = t + s.n * 1.7;
+        const ry = s.a + (s.tx * 13 + Math.sin(f * .7) * 3.5) * calm, rx = (-s.ty * 11 + Math.cos(f * .6) * 2) * calm;
+        const rz = s.wz * (Math.abs(s.wz) > .02 ? 1 : 0) + Math.sin(f * .9) * .7 * calm, y = Math.sin(f * 1.1) * 3 * calm;
+        const turn = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${((Math.abs(s.z - 1) < .001 ? 1 : s.z) * (1 - .1 * Math.abs(Math.sin(s.a * Math.PI / 180)))).toFixed(3)})`;
+        s.flipper.style.transform = `perspective(1500px) translateY(${y.toFixed(1)}px) ${turn}`;
+        if (s.frame) s.frame.style.transform = s.flipper.style.transform;
+        s.shade.style.transform = `translate(${(7 - s.tx * 5).toFixed(1)}px, ${(10 + (s.z - 1) * 120).toFixed(1)}px) perspective(1500px) ${turn}`;
+        if (Math.cos(ry * Math.PI / 180) > 0 && now - s.last > s.gap && slots-- > 0) {
+          const c = performance.now();
+          s.last = now;
+          paint(s, t);
+          s.gap += (clamp((performance.now() - c) * 10, 66, 260) - s.gap) * .2;
+        }
+      }
+      running = any;
+      if (any) requestAnimationFrame(frame);
+    }
+    const watch = new IntersectionObserver(items => {
+      for (const i of items) list.find(s => s.stage === i.target).seen = i.isIntersecting;
+      if (!running && list.some(s => s.seen)) { running = true; before = performance.now(); requestAnimationFrame(frame); }
+    }, { rootMargin: '60px' });
+    list.forEach(s => { paint(s, s.n * 3 + 1); watch.observe(s.stage); });
+  })();
+
+  (function () {
+    const h1 = document.querySelector('h1');
+    const words = h1.textContent.trim().split(' ');
+    const real = document.createElement('span');
+    real.className = 'sr';
+    real.textContent = words.join(' ');
+    const show = document.createElement('span');
+    show.setAttribute('aria-hidden', 'true');
+    let n = 0;
+    words.forEach((w, i) => {
+      if (i) show.append(' ');
+      const box = document.createElement('span');
+      box.className = 'word';
+      for (const c of w) {
+        const ch = document.createElement('span');
+        ch.className = 'ch';
+        ch.style.setProperty('--n', n++);
+        ch.textContent = c;
+        box.append(ch);
+      }
+      show.append(box);
+    });
+    h1.replaceChildren(real, show);
+  })();
+
+  (function () {
+    const canvas = document.getElementById('field');
+    const ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    const U = 6, G = 4;
+    const RAMP = [[5, 16, 20], [7, 22, 27], [10, 31, 36], [17, 43, 48], [30, 44, 56], [52, 50, 70]];
+    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
+    let w = 0, h = 0, img = null, seen = false, busy = false, last = 0;
+    function size() {
+      const a = Math.ceil(canvas.clientWidth / U), b = Math.ceil(canvas.clientHeight / U);
+      if (a === w && b === h) return;
+      w = canvas.width = a; h = canvas.height = b;
+      img = ctx.createImageData(w, h);
+      draw(performance.now() / 1000);
+    }
+    function flow(x, y, t) {
+      const k = 1 / Math.max(w, h * 1.6), cx = (x - w * .7) * k, cy = (y - h * .45) * k, q = Math.hypot(cx, cy);
+      const a = Math.atan2(cy, cx) + 3.4 * (1 - q) + t * .05;
+      let u = q * Math.cos(a) * 9, v = q * Math.sin(a) * 9;
+      for (let i = 0; i < 3; i++) { u += Math.sin(v * 1.05 + t * .14 + i); v += Math.cos(u * .85 - t * .11); }
+      return .5 + .5 * Math.sin(u * .8 + v * .6);
+    }
+    function draw(t) {
+      const d = img.data, n = Math.ceil(w / G) + 1, m = Math.ceil(h / G) + 1;
+      const grid = new Float32Array(n * m);
+      for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) grid[j * n + i] = flow(i * G, j * G, t);
+      for (let y = 0, o = 0; y < h; y++) {
+        const fade = Math.min(1, (h - y) / (h * .45)) * 5, j = Math.floor(y / G) * n, fy = (y % G) / G;
+        for (let x = 0; x < w; x++, o += 4) {
+          const i = j + Math.floor(x / G), fx = (x % G) / G;
+          const top = grid[i] + (grid[i + 1] - grid[i]) * fx, low = grid[i + n] + (grid[i + n + 1] - grid[i + n]) * fx;
+          const s = (top + (low - top) * fy) * fade, l = Math.floor(s);
+          const c = RAMP[Math.min(5, l + (s - l > BAYER[(y & 3) * 4 + (x & 3)] ? 1 : 0))];
+          d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    function loop(now) {
+      busy = seen;
+      if (!seen) return;
+      if (now - last > 80) { last = now; draw(now / 1000); }
+      requestAnimationFrame(loop);
+    }
+    size();
+    window.addEventListener('resize', size);
+    new IntersectionObserver(e => {
+      seen = e[e.length - 1].isIntersecting;
+      if (seen && !busy) { busy = true; requestAnimationFrame(loop); }
+    }).observe(canvas);
   })();
 
   (function () {
